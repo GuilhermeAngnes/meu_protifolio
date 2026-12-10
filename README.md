@@ -21,7 +21,7 @@ Site estático (HTML, CSS e JavaScript puro), pronto para GitHub Pages.
 
 ## Dados
 
-Os números dos estudos de caso são **simulados** e a empresa “Sorrir Tech” é fictícia,
+Os números dos estudos de caso são **simulados** e nenhuma empresa é identificada,
 para preservar a confidencialidade dos dados reais. Para regerar:
 
 ```bash

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Recebimentos e Meios de Pagamento | Guilherme Angnes</title>
   <meta name="description" content="Análise de TPV e TPN das clínicas, adoção da conta digital própria, formas de pagamento e churn financeiro." />
@@ -13,11 +14,14 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="../index.html#projetos">Projetos</a></li>
       <li><a href="../index.html#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -33,7 +37,7 @@
       <div><b>Período</b>jan/2025 – nov/2026</div>
       <div><b>Público</b>Fintech, Financeiro e Diretoria</div>
     </div>
-    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>O painel original tem 3 páginas no <strong>Power BI</strong>: recebimentos, uso do gateway de pagamento e cobranças integradas. Aqui a 1ª página foi refeita na web com dados <strong>simulados</strong> de uma empresa fictícia.</span></p>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>O painel original tem 3 páginas no <strong>Power BI</strong>: recebimentos, uso do gateway de pagamento e cobranças integradas. Aqui a 1ª página foi refeita na web com dados <strong>simulados</strong>.</span></p>
   </div>
 </header>
 
@@ -136,10 +140,11 @@ Churn Fintech =
 <script src="dados/recebimentos.js"></script>
 <script>
 (function () {
+  const T = Painel.T;
   const { SERIES, fmt, tableToggle, setKpi, segmented } = Painel;
   const D = window.RECEBIMENTOS;
   const st = { per: '12', med: 'tpv' };
-  const ponto = (c) => ({ borderColor: c, backgroundColor: c, pointRadius: 3, pointBackgroundColor: c, pointBorderColor: '#fff', pointBorderWidth: 2 });
+  const ponto = (c) => ({ borderColor: c, backgroundColor: c, pointRadius: 3, pointBackgroundColor: c, pointBorderColor: T.surface, pointBorderWidth: 2 });
 
   const cTpv = new Chart(document.querySelector('#c-tpv canvas'), {
     type: 'line',
@@ -154,7 +159,7 @@ Churn Fintech =
   });
   const cChurn = new Chart(document.querySelector('#c-churn canvas'), {
     type: 'bar',
-    data: { labels: [], datasets: [{ label: 'Churn financeiro', data: [], backgroundColor: '#ec4647', fmt: fmt.pct }] },
+    data: { labels: [], datasets: [{ label: 'Churn financeiro', data: [], backgroundColor: T.neg, fmt: fmt.pct }] },
     options: { scales: { y: { beginAtZero: true, ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } },
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.pct(c.parsed.y)} · ${fmt.int(c.dataset.n[c.dataIndex])} clínicas` } } },
       datasets: { bar: { categoryPercentage: .8, barPercentage: .9 } } },
@@ -207,5 +212,6 @@ Churn Fintech =
   tableToggle(document.getElementById('c-churn'), () => cChurn, fmt.pct);
 })();
 </script>
+<script src="../assets/tema.js"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>OKR — Emissão de Cobranças | Guilherme Angnes</title>
   <meta name="description" content="Acompanhamento do OKR de cobranças integradas: clínicas emitindo, meta, formas de pagamento, planos e clínicas em risco." />
@@ -13,11 +14,14 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="../index.html#projetos">Projetos</a></li>
       <li><a href="../index.html#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -33,7 +37,7 @@
       <div><b>Período</b>mar – nov/2026</div>
       <div><b>Público</b>Produto, Customer Success e Diretoria</div>
     </div>
-    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Painel original no <strong>Power BI</strong> (páginas “Cobranças Integradas” e “Assinantes”). Aqui ele foi refeito na web com dados <strong>simulados</strong>; clínicas e valores são fictícios.</span></p>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Painel original no <strong>Power BI</strong> (páginas “Cobranças Integradas” e “Assinantes”). Aqui ele foi refeito na web com dados <strong>simulados</strong>; clínicas e valores não são reais.</span></p>
   </div>
 </header>
 
@@ -126,6 +130,7 @@
 <script src="dados/cobrancas.js"></script>
 <script>
 (function () {
+  const T = Painel.T;
   const { SERIES, fmt, tableToggle, setKpi, segmented } = Painel;
   const D = window.COBRANCAS;
   const M = D.mensal, ult = M[M.length - 1];
@@ -137,12 +142,12 @@
 
   const metaLinha = { id: 'meta', afterDatasetsDraw(ch) {
     const y = ch.scales.y.getPixelForValue(D.meta), { left, right } = ch.chartArea, ctx = ch.ctx;
-    ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = '#191919'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-    ctx.setLineDash([]); ctx.fillStyle = '#191919'; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Meta do OKR: ' + fmt.int(D.meta), left + 6, y - 6); ctx.restore();
+    ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = T.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = T.ink; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Meta do OKR: ' + fmt.int(D.meta), left + 6, y - 6); ctx.restore();
   } };
   const cOkr = new Chart(document.querySelector('#c-okr canvas'), {
     type: 'bar',
-    data: { labels: M.map((x) => fmt.mes(x.mes)), datasets: [{ label: 'Clínicas emitindo', data: M.map((x) => x.clinicas), backgroundColor: M.map((x) => (x.clinicas >= D.meta ? SERIES[0] : '#9dc8f7')) }] },
+    data: { labels: M.map((x) => fmt.mes(x.mes)), datasets: [{ label: 'Clínicas emitindo', data: M.map((x) => x.clinicas), backgroundColor: M.map((x) => (x.clinicas >= D.meta ? SERIES[0] : T.muted)) }] },
     options: {
       scales: { y: { beginAtZero: true, suggestedMax: 1400 }, x: { grid: { display: false } } },
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.int(c.parsed.y)} clínicas · ${fmt.pct(100 * c.parsed.y / D.meta)} da meta`, afterLabel: (c) => ` ${fmt.int(M[c.dataIndex].cobrancas)} cobranças emitidas` } } },
@@ -182,5 +187,6 @@
   tableToggle(document.getElementById('c-tkt'), () => cTkt, fmt.brl);
 })();
 </script>
+<script src="../assets/tema.js"></script>
 </body>
 </html>

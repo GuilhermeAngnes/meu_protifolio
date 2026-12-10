@@ -1,10 +1,23 @@
 /* Utilitários compartilhados pelos painéis (Chart.js 4) */
 (function () {
-  // Paleta categórica em ordem fixa (validada para daltonismo nos pares adjacentes)
-  const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  // Tema atual (escuro por padrão). As cores mudam por tema; a ordem das séries nunca muda.
+  const DARK = (document.documentElement.dataset.theme || 'dark') !== 'light';
+  // Paleta categórica em ordem fixa (validada para daltonismo nos pares adjacentes), com passos por tema
+  const SERIES = DARK
+    ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']
+    : ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  // rampa sequencial clara → escura (para barras ordinais)
   const SEQ = ['#cce3fd', '#b6d5f8', '#9dc8f7', '#84b9f3', '#6aabf1', '#519ced', '#338ced', '#257de0', '#2370cd', '#1b64be', '#1757ac', '#0f4a96', '#0e3d7e'];
-  const DIV = { pos: '#257de0', neg: '#ec4647', mid: '#efefef' };
-  const INK = { primary: '#191919', secondary: '#666666', grid: '#e7e7e7' };
+  // mapa de calor: o valor baixo se aproxima da superfície (claro no tema claro, escuro no tema escuro)
+  const HEAT = DARK ? [...SEQ].reverse() : SEQ;
+  const heatInk = (i) => (DARK ? (i >= 7 ? '#0b0b0b' : '#ffffff') : (i >= 7 ? '#ffffff' : '#0b0b0b'));
+  const DIV = DARK ? { pos: '#338ced', neg: '#eb6263', mid: '#383838' } : { pos: '#257de0', neg: '#ec4647', mid: '#efefef' };
+  const T = DARK
+    ? { ink: '#eef1f8', ink2: '#a9b2c8', grid: '#273250', zero: '#6b7695', surface: '#151d33', muted: '#1f4f8a', neg: '#eb6263',
+        mov: ['#519ced', '#1757ac', '#f4a3a3', '#eb6263'], funil: [SEQ[3], SEQ[5], SEQ[7], SEQ[9], SEQ[11]] }
+    : { ink: '#191919', ink2: '#666666', grid: '#e7e7e7', zero: '#999999', surface: '#ffffff', muted: '#9dc8f7', neg: '#ec4647',
+        mov: ['#1b64be', '#84b9f3', '#f4a3a3', '#c62f30'], funil: [SEQ[12], SEQ[10], SEQ[8], SEQ[6], SEQ[3]] };
+  const INK = { primary: T.ink, secondary: T.ink2, grid: T.grid };
 
   const nf = new Intl.NumberFormat('pt-BR');
   const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -40,7 +53,7 @@
     Chart.defaults.plugins.legend.labels.boxHeight = 10;
     Chart.defaults.plugins.legend.labels.useBorderRadius = true;
     Chart.defaults.plugins.legend.labels.borderRadius = 2;
-    Chart.defaults.plugins.tooltip.backgroundColor = '#191919';
+    Chart.defaults.plugins.tooltip.backgroundColor = DARK ? '#000000' : '#191919';
     Chart.defaults.plugins.tooltip.padding = 10;
     Chart.defaults.plugins.tooltip.cornerRadius = 6;
     Chart.defaults.plugins.tooltip.boxPadding = 4;
@@ -109,7 +122,7 @@
     });
   }
 
-  window.Painel = { SERIES, SEQ, DIV, INK, fmt, MESES, tableToggle, setKpi, segmented };
+  window.Painel = { SERIES, SEQ, HEAT, heatInk, DIV, INK, T, DARK, fmt, MESES, tableToggle, setKpi, segmented };
 })();
 
 // Menu mobile (compartilhado)

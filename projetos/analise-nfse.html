@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Impacto da NFS-e Nacional | Guilherme Angnes</title>
   <meta name="description" content="Análise do impacto do Portal Nacional da NFS-e: compra de pacotes de notas, emissão e uso por estado e cidade." />
@@ -13,11 +14,14 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="../index.html#projetos">Projetos</a></li>
       <li><a href="../index.html#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -33,7 +37,7 @@
       <div><b>Período</b>jan – nov/2026</div>
       <div><b>Público</b>Produto e Diretoria</div>
     </div>
-    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>O painel original foi feito no <strong>Power BI</strong>, com dados internos. Aqui ele foi refeito na web com dados <strong>simulados</strong> de uma empresa fictícia (“Sorrir Tech”).</span></p>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>O painel original foi feito no <strong>Power BI</strong>, com dados internos. Aqui ele foi refeito na web com dados <strong>simulados</strong>.</span></p>
   </div>
 </header>
 
@@ -118,6 +122,7 @@ NFSe Compradas = <span class="k">SUMX</span>( compras, compras[qtd_pacotes] * co
 <script src="dados/nfse.js"></script>
 <script>
 (function () {
+  const T = Painel.T;
   const { SERIES, fmt, tableToggle, setKpi } = Painel;
   const D = window.NFSE;
   const sum = (k) => D.mensal.reduce((s, x) => s + x[k], 0);
@@ -140,7 +145,7 @@ NFSe Compradas = <span class="k">SUMX</span>( compras, compras[qtd_pacotes] * co
         label: (c) => ` ${c.dataset.label}: ${fmt.int(c.parsed.y)}`,
         footer: (it) => { const x = D.mensal[it[0].dataIndex]; return `Uso no mês: ${fmt.pct(100 * x.emitidas / x.compradas)} · ${fmt.int(x.pacotes)} pacotes`; },
       } } },
-      datasets: { bar: { categoryPercentage: .75, barPercentage: .9, borderColor: '#fff', borderWidth: { left: 1, right: 1 } } },
+      datasets: { bar: { categoryPercentage: .75, barPercentage: .9, borderColor: T.surface, borderWidth: { left: 1, right: 1 } } },
     },
   });
 
@@ -164,12 +169,12 @@ NFSe Compradas = <span class="k">SUMX</span>( compras, compras[qtd_pacotes] * co
   const usoUf = [...D.uf].map((u) => ({ uf: u.uf, v: 100 * u.emitidas / u.compradas })).sort((a, b) => b.v - a.v);
   const linhaMedia = { id: 'media', afterDatasetsDraw(ch) {
     const x = ch.scales.x.getPixelForValue(media), { top, bottom } = ch.chartArea, ctx = ch.ctx;
-    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#191919'; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
-    ctx.setLineDash([]); ctx.fillStyle = '#191919'; ctx.font = '600 11px sans-serif'; ctx.fillText('média ' + fmt.pct(media), x + 4, top + 10); ctx.restore();
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = T.ink; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = T.ink; ctx.font = '600 11px sans-serif'; ctx.fillText('média ' + fmt.pct(media), x + 4, top + 10); ctx.restore();
   } };
   const cUso = new Chart(document.querySelector('#c-uso canvas'), {
     type: 'bar',
-    data: { labels: usoUf.map((u) => u.uf), datasets: [{ label: '% de uso', data: usoUf.map((u) => u.v), backgroundColor: usoUf.map((u) => (u.v >= media ? SERIES[0] : '#9dc8f7')), fmt: fmt.pct }] },
+    data: { labels: usoUf.map((u) => u.uf), datasets: [{ label: '% de uso', data: usoUf.map((u) => u.v), backgroundColor: usoUf.map((u) => (u.v >= media ? SERIES[0] : T.muted)), fmt: fmt.pct }] },
     options: {
       indexAxis: 'y',
       scales: { x: { min: 0, max: 100, ticks: { callback: (v) => v + '%' } }, y: { grid: { display: false } } },
@@ -188,5 +193,6 @@ NFSe Compradas = <span class="k">SUMX</span>( compras, compras[qtd_pacotes] * co
   tableToggle(document.getElementById('c-uso'), () => cUso, fmt.pct);
 })();
 </script>
+<script src="../assets/tema.js"></script>
 </body>
 </html>

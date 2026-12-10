@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
+<script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -94,14 +95,14 @@
 </head>
 <body>
 <div class="portfolio-bar">
-  <span><span class="origin"><i class="fa-solid fa-terminal"></i> Criado com Claude Code</span> &nbsp;Painel web (HTML + JavaScript) gerado a partir de consultas SQL. Dados <strong>simulados</strong>; empresa fictícia.</span>
+  <span><span class="origin"><i class="fa-solid fa-terminal"></i> Criado com Claude Code</span> &nbsp;Painel web (HTML + JavaScript) gerado a partir de consultas SQL. Dados <strong>simulados</strong>.</span>
   <a href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar ao portfólio</a>
 </div>
 
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="brand"><span class="logo"><i class="fa-solid fa-tooth"></i> Sorrir<b>Tech</b></span><span class="sep"></span><h1>Financeiro</h1></div>
+      <div class="brand"><span class="logo"><i class="fa-solid fa-chart-line"></i></span><span class="sep"></span><h1>Financeiro</h1></div>
       <p class="subtitle">Painéis: Geral, Operacional Financeiro, Recebimentos, Fiscal e Comissões, Cobranças Integradas. Nesta demonstração: <strong>Fiscal · Nota Fiscal</strong>.</p>
       <div class="filters">
         <label>De <select id="f-de"></select></label>
@@ -300,9 +301,11 @@
   // tema
   document.querySelectorAll('.theme button').forEach((b) => b.addEventListener('click', () => {
     document.documentElement.dataset.theme = b.dataset.t;
+    try { localStorage.setItem('tema', b.dataset.t); } catch (e) { /* navegação privada */ }
     document.querySelectorAll('.theme button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     paint();
   }));
+  document.querySelectorAll('.theme button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === (document.documentElement.dataset.theme || 'dark'))));
 
   // checagens
   const falhas = D.checagens.filter((c) => !c.ok).length;

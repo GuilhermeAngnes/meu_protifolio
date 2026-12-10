@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Retenção de Clientes por Coorte | Guilherme Angnes</title>
   <meta name="description" content="Análise de coortes de clientes de um SaaS: curva de retenção, efeito de um novo onboarding e motivos de cancelamento." />
@@ -13,13 +14,16 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="../index.html#projetos">Projetos</a></li>
       <li><a href="analise-leads.html">Leads</a></li>
       <li><a href="analise-receita.html">Receita</a></li>
       <li><a href="../index.html#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -35,7 +39,7 @@
       <div><b>Período</b>coortes de jan/2025 a nov/2026</div>
       <div><b>Público</b>Diretoria e Customer Success</div>
     </div>
-    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Análise criada com <strong>Claude Code</strong> (HTML + JavaScript), a partir das consultas SQL e da lógica de coortes. Dados <strong>simulados</strong> de uma empresa fictícia (“Sorrir Tech”).</span></p>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Análise criada com <strong>Claude Code</strong> (HTML + JavaScript), a partir das consultas SQL e da lógica de coortes. Dados <strong>simulados</strong>.</span></p>
   </div>
 </header>
 
@@ -139,6 +143,7 @@ meses <span class="k">AS</span> (
 <script src="dados/retencao.js"></script>
 <script>
 (function () {
+  const T = Painel.T;
   const { SERIES, SEQ, fmt, tableToggle, setKpi, segmented } = Painel;
   const D = window.RETENCAO;
   const C = D.coortes;
@@ -167,10 +172,7 @@ meses <span class="k">AS</span> (
   // --- Heatmap ----------------------------------------------------------------
   const tbl = document.getElementById('cohort');
   const tip = document.getElementById('tip');
-  const cor = (p) => { // escala sequencial 40% → 100%
-    const t = Math.max(0, Math.min(1, (p - 40) / 60));
-    return SEQ[Math.round(t * (SEQ.length - 1))];
-  };
+  const idx = (p) => Math.round(Math.max(0, Math.min(1, (p - 40) / 60)) * (Painel.HEAT.length - 1)); // escala 40% → 100%
   function renderCohort(modo) {
     let h = '<thead><tr><th style="text-align:left">Coorte</th><th>Novos</th>';
     for (let m = 0; m <= maxIdade; m++) h += `<th>M${m}</th>`;
@@ -182,8 +184,8 @@ meses <span class="k">AS</span> (
         if (p == null) { h += '<td></td>'; continue; }
         const ativos = Math.round(c.novos * p / 100);
         const txt = modo === 'pct' ? Math.round(p) : ativos;
-        const dark = p >= 72; // texto branco sobre azuis escuros
-        h += `<td style="background:${cor(p)};color:${dark ? '#fff' : '#0b0b0b'}" data-tip="${fmt.mes(c.coorte)} · mês ${m}: ${fmt.pct(p)} (${ativos} de ${c.novos})">${txt}</td>`;
+        const i = idx(p);
+        h += `<td style="background:${Painel.HEAT[i]};color:${Painel.heatInk(i)}" data-tip="${fmt.mes(c.coorte)} · mês ${m}: ${fmt.pct(p)} (${ativos} de ${c.novos})">${txt}</td>`;
       }
       h += '</tr>';
     });
@@ -208,7 +210,7 @@ meses <span class="k">AS</span> (
     if (va == null && vb == null) continue;
     labels.push('M' + m); a.push(va); b.push(vb);
   }
-  const ponto = (c) => ({ borderColor: c, backgroundColor: c, pointBackgroundColor: c, pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 3 });
+  const ponto = (c) => ({ borderColor: c, backgroundColor: c, pointBackgroundColor: c, pointBorderColor: T.surface, pointBorderWidth: 2, pointRadius: 3 });
   const cCurva = new Chart(document.querySelector('#c-curva canvas'), {
     type: 'line',
     data: { labels, datasets: [
@@ -236,5 +238,6 @@ meses <span class="k">AS</span> (
   tableToggle(document.getElementById('c-motivos'), () => cMot);
 })();
 </script>
+<script src="../assets/tema.js"></script>
 </body>
 </html>

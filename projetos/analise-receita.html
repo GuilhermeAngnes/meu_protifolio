@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Receita Recorrente (MRR) | Guilherme Angnes</title>
   <meta name="description" content="Painel de receita recorrente mensal de um SaaS: MRR por plano, movimentações (novo, expansão, contração, churn) e ticket médio." />
@@ -13,13 +14,16 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="../index.html#projetos">Projetos</a></li>
       <li><a href="analise-leads.html">Leads</a></li>
       <li><a href="analise-retencao.html">Retenção</a></li>
       <li><a href="../index.html#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -35,7 +39,7 @@
       <div><b>Período</b>jan/2025 – nov/2026</div>
       <div><b>Público</b>Financeiro e Diretoria</div>
     </div>
-    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Análise criada com <strong>Claude Code</strong> (HTML + JavaScript). Dados <strong>simulados</strong> de uma empresa fictícia (“Sorrir Tech”); planos e preços são ilustrativos.</span></p>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Análise criada com <strong>Claude Code</strong> (HTML + JavaScript). Dados <strong>simulados</strong> para demonstração; planos e preços são ilustrativos.</span></p>
   </div>
 </header>
 
@@ -133,6 +137,7 @@
 <script src="dados/receita.js"></script>
 <script>
 (function () {
+  const T = Painel.T;
   const { SERIES, SEQ, fmt, tableToggle, setKpi, segmented } = Painel;
   const D = window.RECEITA;
   const total = (r) => D.planos.reduce((s, p) => s + r[p], 0);
@@ -140,13 +145,13 @@
   const COR_PLANO = { 'Essencial': SERIES[0], 'Profissional': SERIES[1], 'Clínica+': SERIES[2] };
   // movimentações: polaridade (azul = entra, vermelho = sai), dois tons por lado
   const MOV = [
-    { k: 'novo', label: 'Novos clientes', cor: '#1b64be' },
-    { k: 'expansao', label: 'Expansão (upgrade)', cor: '#84b9f3' },
-    { k: 'contracao', label: 'Contração (downgrade)', cor: '#f4a3a3' },
-    { k: 'churn', label: 'Churn (cancelamento)', cor: '#c62f30' },
+    { k: 'novo', label: 'Novos clientes', cor: T.mov[0] },
+    { k: 'expansao', label: 'Expansão (upgrade)', cor: T.mov[1] },
+    { k: 'contracao', label: 'Contração (downgrade)', cor: T.mov[2] },
+    { k: 'churn', label: 'Churn (cancelamento)', cor: T.mov[3] },
   ];
   const brlAxis = { ticks: { callback: (v) => fmt.brlK(v) } };
-  const gap = { borderColor: '#fff', borderWidth: { top: 2 }, borderSkipped: false };
+  const gap = { borderColor: T.surface, borderWidth: { top: 2 }, borderSkipped: false };
 
   const cMrr = new Chart(document.querySelector('#c-mrr canvas'), {
     type: 'bar',
@@ -163,11 +168,11 @@
 
   const cMov = new Chart(document.querySelector('#c-mov canvas'), {
     data: { labels: [], datasets: [
-      { type: 'line', label: 'Saldo do mês', data: [], borderColor: '#191919', backgroundColor: '#191919', pointRadius: 3, pointBackgroundColor: '#191919', pointBorderColor: '#fff', pointBorderWidth: 2, fmt: fmt.brl, order: 0 },
-      ...MOV.map((m) => ({ type: 'bar', label: m.label, data: [], backgroundColor: m.cor, stack: 's', fmt: fmt.brl, order: 1, borderColor: '#fff', borderWidth: 1, borderSkipped: false, borderRadius: 3 })),
+      { type: 'line', label: 'Saldo do mês', data: [], borderColor: T.ink, backgroundColor: T.ink, pointRadius: 3, pointBackgroundColor: T.ink, pointBorderColor: T.surface, pointBorderWidth: 2, fmt: fmt.brl, order: 0 },
+      ...MOV.map((m) => ({ type: 'bar', label: m.label, data: [], backgroundColor: m.cor, stack: 's', fmt: fmt.brl, order: 1, borderColor: T.surface, borderWidth: 1, borderSkipped: false, borderRadius: 3 })),
     ] },
     options: {
-      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ...brlAxis, grid: { color: (c) => (c.tick.value === 0 ? '#999' : '#e7e7e7') } } },
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ...brlAxis, grid: { color: (c) => (c.tick.value === 0 ? T.zero : T.grid) } } },
       plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt.brl(c.parsed.y)}` } } },
       datasets: { bar: { categoryPercentage: .85, barPercentage: .9 } },
     },
@@ -175,7 +180,7 @@
 
   const cArpa = new Chart(document.querySelector('#c-arpa canvas'), {
     type: 'line',
-    data: { labels: [], datasets: [{ label: 'ARPA', data: [], borderColor: SERIES[0], backgroundColor: SERIES[0], pointRadius: 3, pointBackgroundColor: SERIES[0], pointBorderColor: '#fff', pointBorderWidth: 2, fmt: fmt.brl }] },
+    data: { labels: [], datasets: [{ label: 'ARPA', data: [], borderColor: SERIES[0], backgroundColor: SERIES[0], pointRadius: 3, pointBackgroundColor: SERIES[0], pointBorderColor: T.surface, pointBorderWidth: 2, fmt: fmt.brl }] },
     options: {
       scales: { y: { ticks: { callback: (v) => 'R$ ' + v } }, x: { grid: { display: false } } },
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.brl(c.parsed.y)} por cliente` } } },
@@ -235,5 +240,6 @@
     .forEach(([id, ch, f]) => tableToggle(document.getElementById(id), () => ch, f));
 })();
 </script>
+<script src="../assets/tema.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 """
 Gera os dados SIMULADOS usados nas análises do portfólio.
 
-Todos os números são fictícios: a empresa "Sorrir Tech" (software de gestão
-para clínicas odontológicas) não existe. A ideia é reproduzir padrões
+Todos os números são simulados e nenhuma empresa real é identificada
+(cenário: software de gestão para clínicas odontológicas). A ideia é reproduzir padrões
 realistas (sazonalidade, tendência, funil, churn por coorte, MRR por plano)
 para demonstrar o raciocínio analítico sem expor dados reais de clientes.
 
@@ -84,7 +84,6 @@ def gerar_leads():
 
     diario = df.groupby("data")["leads"].sum()
     salvar("leads", {
-        "empresa": "Sorrir Tech (fictícia)",
         "canais": list(canais.keys()),
         "etapas": ["Lead", "MQL", "Demonstração", "Proposta", "Cliente"],
         "funil": funil,  # mês x canal
@@ -122,7 +121,7 @@ def gerar_retencao():
         ["Preço / orçamento", 31], ["Dificuldade de uso", 24], ["Clínica fechou / vendida", 14],
         ["Migrou para concorrente", 12], ["Falta de funcionalidade", 11], ["Suporte", 8],
     ]
-    salvar("retencao", {"empresa": "Sorrir Tech (fictícia)", "coortes": resultado, "motivos": motivos,
+    salvar("retencao", {"coortes": resultado, "motivos": motivos,
                         "marco": {"mes": "2025-07", "descricao": "Novo onboarding assistido"}})
 
 
@@ -168,7 +167,7 @@ def gerar_receita():
                     "contracao": -round(contr), "churn": -round(churn)})
 
     regioes = [["Sudeste", 46.0], ["Sul", 24.5], ["Nordeste", 14.5], ["Centro-Oeste", 10.0], ["Norte", 5.0]]
-    salvar("receita", {"empresa": "Sorrir Tech (fictícia)", "planos": ordem, "precos": planos,
+    salvar("receita", {"planos": ordem, "precos": planos,
                        "mrr": mrr_mes, "movimentos": mov, "regioes": regioes})
 
 
