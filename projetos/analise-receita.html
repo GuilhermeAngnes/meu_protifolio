@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Receita Recorrente (MRR) | Guilherme Angnes</title>
+  <meta name="description" content="Painel de receita recorrente mensal de um SaaS: MRR por plano, movimentações (novo, expansão, contração, churn) e ticket médio." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="analise-leads.html">Leads</a></li>
+      <li><a href="analise-retencao.html">Retenção</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar aos projetos</a>
+    <span class="eyebrow">Financeiro · Estudo de caso</span>
+    <h1>Receita Recorrente Mensal (MRR)</h1>
+    <p class="lead">O financeiro acompanhava apenas o faturamento total. Separei a receita recorrente em suas movimentações — <strong>novos clientes, upgrades, downgrades e cancelamentos</strong> — para mostrar de onde vem o crescimento e onde a receita escapa.</p>
+    <div class="meta">
+      <div><b>Onde foi criada</b><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></div>
+      <div><b>Ferramentas</b>SQL · Databricks · Power BI</div>
+      <div><b>Período</b>jan/2025 – nov/2026</div>
+      <div><b>Público</b>Financeiro e Diretoria</div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Análise criada com <strong>Claude Code</strong> (HTML + JavaScript). Dados <strong>simulados</strong> de uma empresa fictícia (“Sorrir Tech”); planos e preços são ilustrativos.</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <div class="toolbar" role="group" aria-label="Filtros">
+      <label>Período
+        <span class="seg" id="f-per">
+          <button data-value="12" aria-pressed="true">Últimos 12 meses</button>
+          <button data-value="all" aria-pressed="false">Desde jan/2025</button>
+        </span>
+      </label>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi" id="k-mrr"><div class="label">MRR atual</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-net"><div class="label">MRR líquido adicionado no período</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-arpa"><div class="label">Ticket médio por cliente (ARPA)</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-churn"><div class="label">Churn de receita (média mensal)</div><div class="value">—</div><div class="delta"></div></div>
+    </div>
+
+    <div class="card" id="c-mrr">
+      <div class="card-head">
+        <div><h3>MRR por plano</h3><p>Receita recorrente no fim de cada mês, em R$</p></div>
+        <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+      </div>
+      <div class="chart-box tall"><canvas aria-label="Barras empilhadas: MRR por plano por mês"></canvas></div>
+    </div>
+
+    <div class="card" id="c-mov">
+      <div class="card-head">
+        <div><h3>Movimentações de MRR</h3><p>Entradas acima do zero, perdas abaixo; a linha mostra o saldo do mês</p></div>
+        <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+      </div>
+      <div class="chart-box tall"><canvas aria-label="Barras divergentes: novo, expansão, contração e churn de MRR por mês, com linha de saldo"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="c-arpa">
+        <div class="card-head">
+          <div><h3>Ticket médio por cliente (ARPA)</h3><p>MRR ÷ clientes ativos, em R$</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Linha: ticket médio por cliente"></canvas></div>
+      </div>
+      <div class="card" id="c-reg">
+        <div class="card-head">
+          <div><h3>MRR por região</h3><p>% do MRR atual</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras horizontais: participação de cada região no MRR"></canvas></div>
+      </div>
+    </div>
+
+    <h2>Principais achados</h2>
+    <div class="insights">
+      <div class="insight"><h4>Receita passou de R$ 1 milhão</h4><p>O MRR cresceu cerca de 41% em 12 meses e ultrapassou R$ 1 mi em set/2026. Novos clientes ainda são o principal motor, mas os upgrades já somam de 10% a 20% das entradas.</p></div>
+      <div class="insight"><h4>Mix de planos elevou o ticket</h4><p>O plano Clínica+ passou de 27% para 42% do MRR. Com isso, o ticket médio subiu de R$ 306 (jan/2025) para R$ 365 (+19%) sem reajuste de preço.</p></div>
+      <div class="insight"><h4>Churn em reais cresce com a base</h4><p>A perda mensal em reais aumentou, mas como percentual do MRR caiu de ~2,4% para ~1,9%. O indicador certo para acompanhar é a taxa, não o valor absoluto.</p></div>
+    </div>
+
+    <h2>Como foi construído</h2>
+    <div class="prose">
+      <p>A partir das faturas mensais de cada assinatura, comparo o valor de cada cliente com o mês anterior e classifico a diferença. A soma das quatro movimentações fecha exatamente com a variação do MRR — uma checagem que roda a cada atualização.</p>
+      <details class="sql" open>
+        <summary>Consulta SQL: classificação das movimentações de MRR</summary>
+<pre class="code"><span class="k">WITH</span> base <span class="k">AS</span> (
+  <span class="k">SELECT</span> cliente_id, mes, mrr,
+         <span class="k">LAG</span>(mrr) <span class="k">OVER</span> (<span class="k">PARTITION BY</span> cliente_id <span class="k">ORDER BY</span> mes) <span class="k">AS</span> mrr_ant
+  <span class="k">FROM</span>   financeiro.mrr_cliente_mes  <span class="c">-- uma linha por cliente/mês (0 se inativo)</span>
+)
+<span class="k">SELECT</span> mes,
+       <span class="k">SUM</span>(<span class="k">CASE WHEN</span> <span class="k">COALESCE</span>(mrr_ant, 0) = 0 <span class="k">AND</span> mrr &gt; 0 <span class="k">THEN</span> mrr <span class="k">END</span>)            <span class="k">AS</span> novo,
+       <span class="k">SUM</span>(<span class="k">CASE WHEN</span> mrr_ant &gt; 0 <span class="k">AND</span> mrr &gt; mrr_ant <span class="k">THEN</span> mrr - mrr_ant <span class="k">END</span>)      <span class="k">AS</span> expansao,
+       <span class="k">SUM</span>(<span class="k">CASE WHEN</span> mrr_ant &gt; 0 <span class="k">AND</span> mrr &gt; 0 <span class="k">AND</span> mrr &lt; mrr_ant <span class="k">THEN</span> mrr - mrr_ant <span class="k">END</span>) <span class="k">AS</span> contracao,
+       <span class="k">SUM</span>(<span class="k">CASE WHEN</span> mrr_ant &gt; 0 <span class="k">AND</span> mrr = 0 <span class="k">THEN</span> -mrr_ant <span class="k">END</span>)               <span class="k">AS</span> churn
+<span class="k">FROM</span>   base
+<span class="k">GROUP BY</span> mes
+<span class="k">ORDER BY</span> mes;</pre>
+      </details>
+      <p class="small">Dados gerados por <a href="dados/gerar_dados.py">dados/gerar_dados.py</a>.</p>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="analise-retencao.html"><i class="fa-solid fa-arrow-left"></i> Anterior: Retenção</a>
+      <a class="btn btn-primary" href="analise-nfse.html">Próximo: NFS-e Nacional <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/receita.js"></script>
+<script>
+(function () {
+  const { SERIES, SEQ, fmt, tableToggle, setKpi, segmented } = Painel;
+  const D = window.RECEITA;
+  const total = (r) => D.planos.reduce((s, p) => s + r[p], 0);
+  const nCli = (r) => Object.values(r.clientes).reduce((a, b) => a + b, 0);
+  const COR_PLANO = { 'Essencial': SERIES[0], 'Profissional': SERIES[1], 'Clínica+': SERIES[2] };
+  // movimentações: polaridade (azul = entra, vermelho = sai), dois tons por lado
+  const MOV = [
+    { k: 'novo', label: 'Novos clientes', cor: '#1b64be' },
+    { k: 'expansao', label: 'Expansão (upgrade)', cor: '#84b9f3' },
+    { k: 'contracao', label: 'Contração (downgrade)', cor: '#f4a3a3' },
+    { k: 'churn', label: 'Churn (cancelamento)', cor: '#c62f30' },
+  ];
+  const brlAxis = { ticks: { callback: (v) => fmt.brlK(v) } };
+  const gap = { borderColor: '#fff', borderWidth: { top: 2 }, borderSkipped: false };
+
+  const cMrr = new Chart(document.querySelector('#c-mrr canvas'), {
+    type: 'bar',
+    data: { labels: [], datasets: D.planos.map((p) => ({ label: p, data: [], backgroundColor: COR_PLANO[p], fmt: fmt.brl, ...gap, borderRadius: 0 })) },
+    options: {
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ...brlAxis } },
+      plugins: { tooltip: { callbacks: {
+        label: (c) => ` ${c.dataset.label}: ${fmt.brl(c.parsed.y)}`,
+        footer: (it) => 'Total: ' + fmt.brl(it.reduce((s, x) => s + x.parsed.y, 0)),
+      } } },
+      datasets: { bar: { categoryPercentage: .85, barPercentage: .9 } },
+    },
+  });
+
+  const cMov = new Chart(document.querySelector('#c-mov canvas'), {
+    data: { labels: [], datasets: [
+      { type: 'line', label: 'Saldo do mês', data: [], borderColor: '#191919', backgroundColor: '#191919', pointRadius: 3, pointBackgroundColor: '#191919', pointBorderColor: '#fff', pointBorderWidth: 2, fmt: fmt.brl, order: 0 },
+      ...MOV.map((m) => ({ type: 'bar', label: m.label, data: [], backgroundColor: m.cor, stack: 's', fmt: fmt.brl, order: 1, borderColor: '#fff', borderWidth: 1, borderSkipped: false, borderRadius: 3 })),
+    ] },
+    options: {
+      scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, ...brlAxis, grid: { color: (c) => (c.tick.value === 0 ? '#999' : '#e7e7e7') } } },
+      plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt.brl(c.parsed.y)}` } } },
+      datasets: { bar: { categoryPercentage: .85, barPercentage: .9 } },
+    },
+  });
+
+  const cArpa = new Chart(document.querySelector('#c-arpa canvas'), {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'ARPA', data: [], borderColor: SERIES[0], backgroundColor: SERIES[0], pointRadius: 3, pointBackgroundColor: SERIES[0], pointBorderColor: '#fff', pointBorderWidth: 2, fmt: fmt.brl }] },
+    options: {
+      scales: { y: { ticks: { callback: (v) => 'R$ ' + v } }, x: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.brl(c.parsed.y)} por cliente` } } },
+    },
+  });
+
+  const cReg = new Chart(document.querySelector('#c-reg canvas'), {
+    type: 'bar',
+    data: { labels: D.regioes.map((r) => r[0]), datasets: [{ label: '% do MRR', data: D.regioes.map((r) => r[1]), backgroundColor: SERIES[0], fmt: fmt.pct }] },
+    options: {
+      indexAxis: 'y',
+      scales: { x: { beginAtZero: true, ticks: { callback: (v) => v + '%' } }, y: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => {
+        const atual = total(D.mrr[D.mrr.length - 1]);
+        return ` ${fmt.pct(c.parsed.x)}  ·  ≈ ${fmt.brlK(atual * c.parsed.x / 100)}`;
+      } } } },
+      datasets: { bar: { categoryPercentage: .8, barPercentage: .85 } },
+    },
+  });
+
+  function update(per) {
+    const n = D.mrr.length;
+    const ini = per === '12' ? n - 12 : 0;
+    const R = D.mrr.slice(ini), M = D.movimentos.slice(ini);
+    const labels = R.map((r) => fmt.mes(r.mes));
+
+    const ult = R[R.length - 1], base = D.mrr[ini - 1] || R[0];
+    const deltaMrr = total(ult) - total(base);
+    setKpi('k-mrr', fmt.brlK(total(ult)), 1, `${fmt.signedPct((total(ult) / total(base) - 1) * 100)} vs ${fmt.mes(base.mes)}`);
+    const net = M.reduce((s, m) => s + m.novo + m.expansao + m.contracao + m.churn, 0);
+    setKpi('k-net', fmt.brlK(net), net, `média de ${fmt.brlK(net / M.length)} por mês`);
+    const arpa = total(ult) / nCli(ult), arpa0 = total(base) / nCli(base);
+    setKpi('k-arpa', fmt.brl(arpa), arpa - arpa0, `${fmt.signedPct((arpa / arpa0 - 1) * 100)} vs ${fmt.mes(base.mes)}`);
+    const taxas = M.map((m, i) => -m.churn / total(D.mrr[ini + i - 1] || D.mrr[0]) * 100);
+    const churnMed = taxas.reduce((a, b) => a + b, 0) / taxas.length;
+    const antes = D.movimentos.slice(0, 6).map((m, i) => -m.churn / total(D.mrr[Math.max(i - 1, 0)]) * 100);
+    const churnAntes = antes.reduce((a, b) => a + b, 0) / antes.length;
+    setKpi('k-churn', fmt.pct(churnMed), churnAntes - churnMed, `era ${fmt.pct(churnAntes)} no 1º semestre/2025`, churnMed < churnAntes ? 'down' : 'up');
+
+    cMrr.data.labels = labels;
+    cMrr.data.datasets.forEach((ds) => (ds.data = R.map((r) => r[ds.label])));
+    cMrr.update();
+
+    cMov.data.labels = labels;
+    cMov.data.datasets[0].data = M.map((m) => m.novo + m.expansao + m.contracao + m.churn);
+    MOV.forEach((mv, i) => (cMov.data.datasets[i + 1].data = M.map((m) => m[mv.k])));
+    cMov.update();
+
+    cArpa.data.labels = labels;
+    cArpa.data.datasets[0].data = R.map((r) => Math.round(total(r) / nCli(r)));
+    cArpa.update();
+  }
+
+  segmented(document.getElementById('f-per'), update);
+  update('12');
+  [['c-mrr', cMrr, fmt.brl], ['c-mov', cMov, fmt.brl], ['c-arpa', cArpa, fmt.brl], ['c-reg', cReg, fmt.pct]]
+    .forEach(([id, ch, f]) => tableToggle(document.getElementById(id), () => ch, f));
+})();
+</script>
+</body>
+</html>

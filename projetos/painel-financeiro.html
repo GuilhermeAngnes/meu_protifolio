@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel Financeiro — Configuração Fiscal | Guilherme Angnes</title>
+  <meta name="description" content="Painel web criado com Claude Code: funil de configuração fiscal, taxa de conclusão, notas emitidas e checagens automáticas de qualidade dos dados." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b1020; --surface: #151b2e; --surface-2: #1c2440; --line: #2a3352;
+      --ink: #eef1f8; --ink-2: #a3acc4; --ink-3: #7d87a3; --accent: #338ced; --s1: #338ced; --s2: #e76624;
+      --good: #0aac23; --bad: #eb6263; --warn: #fbb315; --grid: #2a3352;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    [data-theme="light"] {
+      --bg: #f5f7fa; --surface: #ffffff; --surface-2: #eef2f7; --line: #e1e5ec;
+      --ink: #191919; --ink-2: #555b66; --ink-3: #7a808a; --accent: #1b64be; --s1: #257de0; --s2: #f47230;
+      --good: #006c10; --bad: #c62f30; --warn: #a86b00; --grid: #e7e7e7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+    a { color: var(--accent); text-decoration: none; }
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 16px 20px 40px; }
+    .portfolio-bar { background: #fff3cc; color: #4a3500; font-size: .85rem; padding: 8px 20px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+    .portfolio-bar a { color: #4a3500; font-weight: 700; }
+    .origin { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .76rem; padding: 3px 10px; border-radius: 999px; background: #fbe9df; color: #8a3410; }
+
+    header.top { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+    .brand .logo { font-weight: 300; }
+    .brand .logo b { font-weight: 700; }
+    .brand .sep { width: 1px; height: 22px; background: var(--line); }
+    .brand h1 { font-size: 1.4rem; margin: 0; }
+    .subtitle { color: var(--ink-2); margin: 4px 0 12px; font-size: .9rem; }
+    .filters { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+    .filters label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; color: var(--ink-2); }
+    .filters select, .btn { font: inherit; font-size: .9rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+    .btn { cursor: pointer; font-weight: 600; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.outline { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .right .count b { font-size: 1.2rem; }
+    .right .count { color: var(--ink-2); font-size: .85rem; }
+    .theme { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .theme button { font: inherit; font-size: .82rem; background: transparent; color: var(--ink-2); border: 0; padding: 5px 12px; cursor: pointer; }
+    .theme button[aria-pressed="true"] { background: var(--surface-2); color: var(--accent); font-weight: 700; }
+    .updated { font-size: .75rem; color: var(--ink-3); text-align: right; }
+
+    nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 16px; overflow-x: auto; }
+    nav.tabs button { font: inherit; font-weight: 600; background: transparent; border: 0; color: var(--ink-2); padding: 10px 14px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+    nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+    .badge { display: inline-block; background: var(--bad); color: #fff; font-size: .7rem; border-radius: 4px; padding: 0 5px; margin-left: 4px; }
+    .hint { color: var(--ink-2); font-size: .85rem; margin: 14px 0 8px; }
+    .period { font-weight: 700; margin: 8px 0 12px; color: var(--ink-2); }
+    .period b { color: var(--ink); }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 8px; }
+    .kpi .lab { font-size: .9rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+    .kpi .lab i { font-size: .55rem; color: var(--s1); }
+    .kpi .val { font-size: 1.8rem; font-weight: 750; display: flex; align-items: center; gap: 10px; }
+    .pill { font-size: .72rem; font-weight: 500; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 2px 8px; }
+    .kpi .sub { font-size: .8rem; color: var(--ink-3); }
+
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 2px 0 10px; color: var(--ink-2); font-size: .85rem; }
+    .box { position: relative; height: 290px; }
+    .funnel { display: grid; gap: 34px; padding: 24px 0; }
+    .fstep { display: grid; grid-template-columns: 170px 1fr 110px; gap: 10px; align-items: center; cursor: pointer; border-radius: 6px; padding: 4px; }
+    .fstep:hover { background: var(--surface-2); }
+    .fstep .bar { height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+    .fstep .bar span { display: block; height: 100%; background: var(--s1); border-radius: 4px; }
+    .fstep .n { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fstep .n small { color: var(--ink-3); font-weight: 400; margin-left: 4px; }
+    .fstep .conv { grid-column: 2 / 4; font-size: .75rem; color: var(--ink-3); }
+
+    .checks { list-style: none; padding: 0; margin: 0; }
+    .checks li { display: flex; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .checks .st { font-weight: 700; font-size: .8rem; min-width: 90px; }
+    .ok { color: var(--good); } .fail { color: var(--bad); }
+    .desc { max-width: 820px; color: var(--ink-2); }
+    .desc h3 { color: var(--ink); margin-top: 20px; }
+    table.t { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+    table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+    table.t th:first-child, table.t td:first-child { text-align: left; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 1100px) { .grid3 { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .kpis { grid-template-columns: 1fr; } .fstep { grid-template-columns: 1fr 90px; } .fstep .bar { grid-column: 1 / 3; grid-row: 2; } .right { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+<div class="portfolio-bar">
+  <span><span class="origin"><i class="fa-solid fa-terminal"></i> Criado com Claude Code</span> &nbsp;Painel web (HTML + JavaScript) gerado a partir de consultas SQL. Dados <strong>simulados</strong>; empresa fictícia.</span>
+  <a href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar ao portfólio</a>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand"><span class="logo"><i class="fa-solid fa-tooth"></i> Sorrir<b>Tech</b></span><span class="sep"></span><h1>Financeiro</h1></div>
+      <p class="subtitle">Painéis: Geral, Operacional Financeiro, Recebimentos, Fiscal e Comissões, Cobranças Integradas. Nesta demonstração: <strong>Fiscal · Nota Fiscal</strong>.</p>
+      <div class="filters">
+        <label>De <select id="f-de"></select></label>
+        <label>Até <select id="f-ate"></select></label>
+        <label>Plano <select id="f-plano"><option value="">Todos</option></select></label>
+        <button class="btn outline" id="limpar">Limpar filtros</button>
+      </div>
+    </div>
+    <div class="right">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <span class="count"><b id="n-reg">—</b> registros no recorte</span>
+        <span class="theme" role="group" aria-label="Tema">
+          <button data-t="light" aria-pressed="false"><i class="fa-regular fa-sun"></i> Claro</button>
+          <button data-t="dark" aria-pressed="true"><i class="fa-solid fa-moon"></i> Escuro</button>
+        </span>
+      </div>
+      <div class="updated">5 consultas SQL · atualizado em <span id="upd"></span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="nf">Nota Fiscal</button>
+    <button role="tab" aria-selected="false" data-tab="chk">Checagens <span class="badge" id="n-fail">0</span></button>
+    <button role="tab" aria-selected="false" data-tab="desc">Descrição</button>
+  </nav>
+
+  <section id="tab-nf">
+    <p class="hint">Clique numa etapa do funil para ver a conversão até ela. Passe o mouse nos gráficos para os valores do mês. * = mês em andamento.</p>
+    <p class="period" id="period"></p>
+    <div class="kpis">
+      <div class="kpi"><div class="lab"><i class="fa-solid fa-circle"></i> Notas fiscais emitidas</div><div class="val"><span id="k-notas">—</span><span class="pill">em andamento</span></div><div class="sub" id="s-notas"></div><div style="height:46px;position:relative"><canvas id="sp-notas"></canvas></div></div>
+      <div class="kpi"><div class="lab"><i class="fa-solid fa-circle" style="color:var(--s2)"></i> Conclusão da configuração fiscal</div><div class="val"><span id="k-conc">—</span></div><div class="sub" id="s-conc"></div><div style="height:46px;position:relative"><canvas id="sp-conc"></canvas></div></div>
+      <div class="kpi"><div class="lab"><i class="fa-solid fa-circle"></i> Clínicas que emitiram</div><div class="val"><span id="k-clin">—</span><span class="pill">em andamento</span></div><div class="sub" id="s-clin"></div><div style="height:46px;position:relative"><canvas id="sp-clin"></canvas></div></div>
+      <div class="kpi"><div class="lab"><i class="fa-solid fa-circle" style="color:var(--ink-3)"></i> Notas canceladas</div><div class="val"><span id="k-canc">—</span></div><div class="sub" id="s-canc"></div><div style="height:46px;position:relative"><canvas id="sp-canc"></canvas></div></div>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <h3>Funil da configuração fiscal</h3><p>Clínicas distintas em cada etapa.</p>
+        <div class="funnel" id="funil"></div>
+      </div>
+      <div class="card">
+        <h3>Taxa de conclusão da configuração</h3><p>Configurações salvas ÷ configurações iniciadas, por mês.</p>
+        <div class="box"><canvas id="c-taxa" aria-label="Linha: taxa de conclusão por mês"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Configuração fiscal por mês</h3><p>Clínicas que começaram e que concluíram a configuração.</p>
+        <div class="box"><canvas id="c-mes" aria-label="Linhas: clínicas que começaram e concluíram por mês"></canvas></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>Tabela do recorte</h3><p>Os mesmos números dos gráficos.</p>
+      <div style="overflow-x:auto"><table class="t" id="tab"></table></div>
+    </div>
+  </section>
+
+  <section id="tab-chk" hidden>
+    <div class="card" style="margin-top:16px">
+      <h3>Checagens automáticas de qualidade</h3><p>Rodam a cada atualização. Se alguma falha, o número vermelho aparece na aba.</p>
+      <ul class="checks" id="checks"></ul>
+    </div>
+  </section>
+
+  <section id="tab-desc" hidden>
+    <div class="desc">
+      <h3>Para que serve</h3>
+      <p>Mostrar se as clínicas estão conseguindo configurar a emissão de notas fiscais sozinhas, e em que etapa elas desistem. A pergunta de negócio: o novo assistente de configuração reduz a dependência do suporte?</p>
+      <h3>Como foi feito</h3>
+      <p>Escrevi as consultas SQL e as regras dos indicadores; o <strong>Claude Code</strong> gerou a página em HTML e JavaScript a partir dessas consultas, com filtros, tema claro/escuro, gráficos e checagens de qualidade. A página fica publicada como artefato e é atualizada com um clique, sem depender de licença de BI.</p>
+      <h3>Definições</h3>
+      <p><strong>Começou a configuração</strong>: clínica que preencheu ao menos um campo fiscal. <strong>Concluiu</strong>: salvou a configuração completa. <strong>Taxa de conclusão</strong>: concluíram ÷ começaram no mês.</p>
+    </div>
+  </section>
+</div>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/fiscal.js"></script>
+<script>
+(function () {
+  const { fmt } = Painel;
+  const D = window.FISCAL;
+  const MESES = D.dados[D.planos[0]].map((x) => x.mes);
+  const PARCIAL = MESES[MESES.length - 1];
+  const lbl = (m) => fmt.mes(m) + (m === PARCIAL ? '*' : '');
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const st = { de: MESES[0], ate: PARCIAL, plano: '' };
+
+  const fDe = document.getElementById('f-de'), fAte = document.getElementById('f-ate'), fPl = document.getElementById('f-plano');
+  MESES.forEach((m) => { fDe.add(new Option(lbl(m), m)); fAte.add(new Option(lbl(m), m)); });
+  D.planos.forEach((p) => fPl.add(new Option(p, p)));
+  fAte.value = PARCIAL;
+  document.getElementById('upd').textContent = D.atualizado;
+
+  function serie() { // soma por mês dos planos selecionados, dentro do período
+    return MESES.filter((m) => m >= st.de && m <= st.ate).map((m) => {
+      const o = { mes: m, acessou: 0, comecou: 0, concluiu: 0, clinicas_emitiram: 0, notas: 0, canceladas: 0 };
+      (st.plano ? [st.plano] : D.planos).forEach((p) => {
+        const r = D.dados[p].find((x) => x.mes === m);
+        for (const k in o) if (k !== 'mes') o[k] += r[k];
+      });
+      return o;
+    });
+  }
+
+  // tracejado no trecho do mês em andamento
+  const parcialDash = (labels) => ({ borderDash: (ctx) => (labels[ctx.p1DataIndex]?.endsWith('*') ? [4, 4] : undefined) });
+  const spark = {};
+  function mkSpark(id) {
+    return new Chart(document.getElementById(id), {
+      type: 'line', data: { labels: [], datasets: [{ data: [], borderColor: css('--s1'), borderWidth: 2, pointRadius: 0, tension: 0.2 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } },
+    });
+  }
+  ['notas', 'conc', 'clin', 'canc'].forEach((k) => (spark[k] = mkSpark('sp-' + k)));
+
+  const base = () => ({
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: { legend: { labels: { color: css('--ink-2'), boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 2 } }, tooltip: { backgroundColor: '#000', padding: 10 } },
+    scales: { x: { grid: { display: false }, ticks: { color: css('--ink-2') }, border: { display: false } }, y: { grid: { color: css('--grid') }, ticks: { color: css('--ink-2') }, border: { display: false }, beginAtZero: true } },
+  });
+  const pt = (c) => ({ borderColor: c, backgroundColor: c, pointBackgroundColor: c, pointBorderColor: css('--surface'), pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6, borderWidth: 2 });
+
+  const cTaxa = new Chart(document.getElementById('c-taxa'), { type: 'line', data: { labels: [], datasets: [{ label: 'Taxa de conclusão', data: [] }] }, options: base() });
+  const cMes = new Chart(document.getElementById('c-mes'), { type: 'line', data: { labels: [], datasets: [{ label: 'Começaram', data: [] }, { label: 'Concluíram', data: [] }] }, options: base() });
+
+  function paint() {
+    const s1 = css('--s1'), s2 = css('--s2');
+    Object.assign(cTaxa.data.datasets[0], pt(s1));
+    Object.assign(cMes.data.datasets[0], pt(s1));
+    Object.assign(cMes.data.datasets[1], pt(s2));
+    [cTaxa, cMes].forEach((c) => { const o = base(); c.options.plugins = { ...c.options.plugins, ...o.plugins }; c.options.scales = o.scales; });
+    cTaxa.options.scales.y.ticks.callback = (v) => v + '%';
+    cTaxa.options.plugins.legend.display = false;
+    cTaxa.options.plugins.tooltip.callbacks = { label: (c) => ` ${fmt.pct(c.parsed.y)} (${fmt.int(c.dataset.conc[c.dataIndex])} de ${fmt.int(c.dataset.com[c.dataIndex])})` };
+    cMes.options.plugins.tooltip.callbacks = { label: (c) => ` ${c.dataset.label}: ${fmt.int(c.parsed.y)} clínicas` };
+    Object.values(spark).forEach((c) => { c.data.datasets[0].borderColor = s1; });
+    Object.values(spark).concat([cTaxa, cMes]).forEach((c) => c.update());
+  }
+
+  let etapaSel = 3;
+  function update() {
+    const S = serie();
+    const labels = S.map((x) => lbl(x.mes));
+    const sum = (k) => S.reduce((a, x) => a + x[k], 0);
+    const ini = fmt.mes(S[0].mes), fim = fmt.mes(S[S.length - 1].mes);
+    document.getElementById('period').innerHTML = `Período · <b>${ini} a ${fim}</b>${S.some((x) => x.mes === PARCIAL) ? ' · mês atual em andamento' : ''}${st.plano ? ' · plano ' + st.plano : ''}`;
+    document.getElementById('n-reg').textContent = fmt.int(sum('acessou') + sum('clinicas_emitiram'));
+
+    const ult = S[S.length - 1];
+    document.getElementById('k-notas').textContent = fmt.int(sum('notas'));
+    document.getElementById('s-notas').textContent = `${fmt.int(sum('notas') / S.length)} por mês, em média`;
+    document.getElementById('k-conc').textContent = fmt.pct(100 * sum('concluiu') / sum('comecou'));
+    document.getElementById('s-conc').textContent = `${fmt.int(sum('concluiu'))} de ${fmt.int(sum('comecou'))} configurações iniciadas`;
+    document.getElementById('k-clin').textContent = fmt.int(Math.max(...S.map((x) => x.clinicas_emitiram)));
+    document.getElementById('s-clin').textContent = 'pico mensal de clínicas emitindo';
+    document.getElementById('k-canc').textContent = fmt.int(sum('canceladas'));
+    document.getElementById('s-canc').textContent = `${fmt.pct(100 * sum('canceladas') / sum('notas'))} das notas emitidas`;
+    const sp = { notas: S.map((x) => x.notas), conc: S.map((x) => 100 * x.concluiu / x.comecou), clin: S.map((x) => x.clinicas_emitiram), canc: S.map((x) => x.canceladas) };
+    for (const k in sp) { spark[k].data.labels = labels; spark[k].data.datasets[0].data = sp[k]; spark[k].data.datasets[0].segment = parcialDash(labels); spark[k].update(); }
+
+    // funil
+    const etapas = [['Acessou os ajustes de nota', sum('acessou')], ['Começou a configuração', sum('comecou')], ['Salvou as configurações', sum('concluiu')]];
+    const f = document.getElementById('funil');
+    f.innerHTML = etapas.map(([n, v], i) => `<div class="fstep" data-i="${i}" tabindex="0" role="button" aria-label="${n}: ${fmt.int(v)}">
+      <span>${n}</span><span class="bar"><span style="width:${(100 * v / etapas[0][1]).toFixed(1)}%"></span></span>
+      <span class="n">${fmt.int(v)}<small>${fmt.pct(100 * v / etapas[0][1])}</small></span>
+      ${i && etapaSel >= i ? `<span class="conv">↳ ${fmt.pct(100 * v / etapas[i - 1][1])} da etapa anterior</span>` : ''}</div>`).join('');
+
+    cTaxa.data.labels = cMes.data.labels = labels;
+    const ds = cTaxa.data.datasets[0];
+    ds.data = S.map((x) => +(100 * x.concluiu / x.comecou).toFixed(1));
+    ds.conc = S.map((x) => x.concluiu); ds.com = S.map((x) => x.comecou);
+    ds.segment = parcialDash(labels);
+    cMes.data.datasets[0].data = S.map((x) => x.comecou);
+    cMes.data.datasets[1].data = S.map((x) => x.concluiu);
+    cMes.data.datasets.forEach((d) => (d.segment = parcialDash(labels)));
+    cTaxa.update(); cMes.update();
+
+    document.getElementById('tab').innerHTML = '<thead><tr><th>Mês</th><th>Acessaram</th><th>Começaram</th><th>Concluíram</th><th>Taxa</th><th>Clínicas emitindo</th><th>Notas</th><th>Canceladas</th></tr></thead><tbody>' +
+      S.map((x) => `<tr><td>${lbl(x.mes)}</td><td>${fmt.int(x.acessou)}</td><td>${fmt.int(x.comecou)}</td><td>${fmt.int(x.concluiu)}</td><td>${fmt.pct(100 * x.concluiu / x.comecou)}</td><td>${fmt.int(x.clinicas_emitiram)}</td><td>${fmt.int(x.notas)}</td><td>${fmt.int(x.canceladas)}</td></tr>`).join('') + '</tbody>';
+  }
+
+  document.getElementById('funil').addEventListener('click', (e) => { const s = e.target.closest('.fstep'); if (s) { etapaSel = +s.dataset.i; update(); } });
+  fDe.addEventListener('change', () => { st.de = fDe.value; if (st.ate < st.de) { st.ate = st.de; fAte.value = st.de; } update(); });
+  fAte.addEventListener('change', () => { st.ate = fAte.value; if (st.de > st.ate) { st.de = st.ate; fDe.value = st.ate; } update(); });
+  fPl.addEventListener('change', () => { st.plano = fPl.value; update(); });
+  document.getElementById('limpar').addEventListener('click', () => { st.de = MESES[0]; st.ate = PARCIAL; st.plano = ''; fDe.value = st.de; fAte.value = st.ate; fPl.value = ''; etapaSel = 3; update(); });
+
+  // abas
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    ['nf', 'chk', 'desc'].forEach((t) => (document.getElementById('tab-' + t).hidden = t !== b.dataset.tab));
+  }));
+
+  // tema
+  document.querySelectorAll('.theme button').forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.theme = b.dataset.t;
+    document.querySelectorAll('.theme button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    paint();
+  }));
+
+  // checagens
+  const falhas = D.checagens.filter((c) => !c.ok).length;
+  document.getElementById('n-fail').textContent = falhas;
+  document.getElementById('n-fail').hidden = !falhas;
+  document.getElementById('checks').innerHTML = D.checagens.map((c) => `<li><span class="st ${c.ok ? 'ok' : 'fail'}">${c.ok ? '✓ OK' : '✕ Falhou'}</span><span>${c.nome}</span></li>`).join('');
+
+  update();
+  paint();
+})();
+</script>
+</body>
+</html>

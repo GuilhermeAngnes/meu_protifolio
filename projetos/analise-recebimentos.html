@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recebimentos e Meios de Pagamento | Guilherme Angnes</title>
+  <meta name="description" content="Análise de TPV e TPN das clínicas, adoção da conta digital própria, formas de pagamento e churn financeiro." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar aos projetos</a>
+    <span class="eyebrow">Fintech · Estudo de caso</span>
+    <h1>Recebimentos e Meios de Pagamento</h1>
+    <p class="lead">As clínicas registram no sistema tudo o que recebem dos pacientes, e parte disso já passa pela conta digital da própria empresa. O painel responde: <strong>quanto as clínicas recebem (TPV e TPN), quanto passa pela fintech, por quais meios e quantas clínicas deixam de usá-la</strong>.</p>
+    <div class="meta">
+      <div><b>Onde foi criada</b><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></div>
+      <div><b>Ferramentas</b>SQL · Databricks · Power BI (DAX)</div>
+      <div><b>Período</b>jan/2025 – nov/2026</div>
+      <div><b>Público</b>Fintech, Financeiro e Diretoria</div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>O painel original tem 3 páginas no <strong>Power BI</strong>: recebimentos, uso do gateway de pagamento e cobranças integradas. Aqui a 1ª página foi refeita na web com dados <strong>simulados</strong> de uma empresa fictícia.</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <div class="toolbar" role="group" aria-label="Filtros">
+      <label>Período
+        <span class="seg" id="f-per">
+          <button data-value="12" aria-pressed="true">Últimos 12 meses</button>
+          <button data-value="all" aria-pressed="false">Desde jan/2025</button>
+        </span>
+      </label>
+      <label>Medir por
+        <span class="seg" id="f-med">
+          <button data-value="tpv" aria-pressed="true">Valor (TPV)</button>
+          <button data-value="tpn" aria-pressed="false">Quantidade (TPN)</button>
+        </span>
+      </label>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi" id="k-tpv"><div class="label">Total recebido pelas clínicas</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-share"><div class="label">Recebido pela fintech própria</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-clin"><div class="label">Clínicas usando a fintech</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-ativ"><div class="label">Clínicas com algum recebimento</div><div class="value">—</div><div class="delta flat"></div></div>
+    </div>
+
+    <div class="card" id="c-tpv">
+      <div class="card-head">
+        <div><h3 id="t-tpv">Valor recebido por mês</h3><p>Total das clínicas × parcela que passou pela fintech própria</p></div>
+        <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+      </div>
+      <div class="chart-box"><canvas aria-label="Linhas: recebimentos totais e via fintech por mês"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="c-clin">
+        <div class="card-head">
+          <div><h3>Clínicas recebendo pela fintech</h3><p>Clínicas com ao menos 1 recebimento no mês</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Linha: clínicas recebendo pela fintech por mês"></canvas></div>
+      </div>
+      <div class="card" id="c-churn">
+        <div class="card-head">
+          <div><h3>Churn financeiro mensal</h3><p>% das clínicas que receberam pela fintech no mês anterior e não neste</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras: churn financeiro mensal"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" id="c-formas">
+      <div class="card-head">
+        <div><h3>Formas de pagamento</h3><p>Últimos 12 meses · quantidade, valor, ticket médio e quanto já passa pela fintech</p></div>
+      </div>
+      <div class="table-wrap" style="max-height:none"><table class="data-table" id="t-formas"></table></div>
+      <p class="caveat">Dinheiro e transferência entre contas não passam pela fintech, por isso ficam em 0%.</p>
+    </div>
+
+    <h2>Principais achados</h2>
+    <div class="insights">
+      <div class="insight"><h4>A fintech já move ~40% do valor</h4><p>A parcela do valor recebido que passa pela conta digital própria saiu de cerca de 11% em jan/2025 para quase 40% em nov/2026.</p></div>
+      <div class="insight"><h4>Ticket maior na fintech</h4><p>Quem usa a fintech recebe valores maiores por transação. Faz sentido: clínicas que parcelam tratamentos no cartão são as que mais aderem.</p></div>
+      <div class="insight"><h4>Churn financeiro estável</h4><p>Por mês, cerca de 4% a 6% das clínicas param de receber pela fintech. Com uma base que cresce, esse número vira prioridade para o time de retenção.</p></div>
+    </div>
+
+    <h2>Como foi construído</h2>
+    <div class="prose">
+      <p>Os recebimentos vêm do módulo financeiro do sistema e os dados do gateway de pagamento chegam por integração, os dois consolidados no <strong>Databricks</strong>. No <strong>Power BI</strong>, cada indicador tem uma descrição com a regra de cálculo, para ninguém interpretar errado.</p>
+      <details class="sql" open>
+        <summary>Medidas DAX do painel original (nomes adaptados)</summary>
+<pre class="code">TPV Recebido = <span class="k">SUM</span>( recebimentos[valor] )
+
+TPV Fintech = <span class="k">CALCULATE</span>( [TPV Recebido], recebimentos[origem] = <span class="s">"Fintech"</span> )
+
+<span class="c">-- % das clínicas ativas que receberam algo no período</span>
+% Clinicas Recebimento = <span class="k">DIVIDE</span>( [Clinicas com Recebimento], [Base Clinicas Ativas] )
+
+<span class="c">-- Churn financeiro: recebeu pela fintech no mês anterior e não no atual</span>
+Churn Fintech =
+<span class="k">VAR</span> anterior = <span class="k">CALCULATETABLE</span>( <span class="k">VALUES</span>( recebimentos[id_clinica] ),
+                   <span class="k">DATEADD</span>( calendario[data], -1, <span class="k">MONTH</span> ), recebimentos[origem] = <span class="s">"Fintech"</span> )
+<span class="k">VAR</span> atual    = <span class="k">CALCULATETABLE</span>( <span class="k">VALUES</span>( recebimentos[id_clinica] ), recebimentos[origem] = <span class="s">"Fintech"</span> )
+<span class="k">RETURN</span> <span class="k">COUNTROWS</span>( <span class="k">EXCEPT</span>( anterior, atual ) )</pre>
+      </details>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="analise-nfse.html"><i class="fa-solid fa-arrow-left"></i> Anterior: NFS-e</a>
+      <a class="btn btn-primary" href="analise-cobrancas.html">Próximo: OKR de cobranças <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/recebimentos.js"></script>
+<script>
+(function () {
+  const { SERIES, fmt, tableToggle, setKpi, segmented } = Painel;
+  const D = window.RECEBIMENTOS;
+  const st = { per: '12', med: 'tpv' };
+  const ponto = (c) => ({ borderColor: c, backgroundColor: c, pointRadius: 3, pointBackgroundColor: c, pointBorderColor: '#fff', pointBorderWidth: 2 });
+
+  const cTpv = new Chart(document.querySelector('#c-tpv canvas'), {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'Total das clínicas', data: [], ...ponto(SERIES[0]) }, { label: 'Via fintech própria', data: [], ...ponto(SERIES[1]) }] },
+    options: { scales: { y: { beginAtZero: true, ticks: {} }, x: { grid: { display: false } } }, plugins: { tooltip: { callbacks: {} } } },
+  });
+  const cClin = new Chart(document.querySelector('#c-clin canvas'), {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'Clínicas', data: [], ...ponto(SERIES[0]) }] },
+    options: { scales: { y: { beginAtZero: true, ticks: { callback: (v) => fmt.int(v) } }, x: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.int(c.parsed.y)} clínicas` } } } },
+  });
+  const cChurn = new Chart(document.querySelector('#c-churn canvas'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label: 'Churn financeiro', data: [], backgroundColor: '#ec4647', fmt: fmt.pct }] },
+    options: { scales: { y: { beginAtZero: true, ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.pct(c.parsed.y)} · ${fmt.int(c.dataset.n[c.dataIndex])} clínicas` } } },
+      datasets: { bar: { categoryPercentage: .8, barPercentage: .9 } } },
+  });
+
+  function update() {
+    const M = st.per === '12' ? D.mensal.slice(-12) : D.mensal;
+    const labels = M.map((x) => fmt.mes(x.mes));
+    const ult = M[M.length - 1], pri = M[0];
+    const tpv = M.reduce((s, x) => s + x.tpv, 0), tpvF = M.reduce((s, x) => s + x.tpv_fintech, 0);
+    const tpn = M.reduce((s, x) => s + x.tpn, 0), tpnF = M.reduce((s, x) => s + x.tpn_fintech, 0);
+    if (st.med === 'tpv') {
+      setKpi('k-tpv', fmt.brlK(tpv), 0, `${fmt.int(tpn)} recebimentos`);
+      const s0 = 100 * pri.tpv_fintech / pri.tpv, s1 = 100 * ult.tpv_fintech / ult.tpv;
+      setKpi('k-share', fmt.pct(100 * tpvF / tpv), s1 - s0, `${fmt.pct(s0)} em ${fmt.mes(pri.mes)} → ${fmt.pct(s1)} em ${fmt.mes(ult.mes)}`);
+    } else {
+      setKpi('k-tpv', fmt.int(tpn), 0, `recebimentos · ${fmt.brlK(tpv)}`);
+      const s0 = 100 * pri.tpn_fintech / pri.tpn, s1 = 100 * ult.tpn_fintech / ult.tpn;
+      setKpi('k-share', fmt.pct(100 * tpnF / tpn), s1 - s0, `${fmt.pct(s0)} em ${fmt.mes(pri.mes)} → ${fmt.pct(s1)} em ${fmt.mes(ult.mes)}`);
+    }
+    setKpi('k-clin', fmt.int(ult.clinicas_fintech), ult.clinicas_fintech - pri.clinicas_fintech, `${fmt.signedPct(100 * (ult.clinicas_fintech / pri.clinicas_fintech - 1))} vs ${fmt.mes(pri.mes)}`);
+    setKpi('k-ativ', fmt.pct(100 * ult.clinicas_receb / ult.base), 0, `${fmt.int(ult.clinicas_receb)} de ${fmt.int(ult.base)} clínicas ativas`);
+
+    const k = st.med, f = st.med === 'tpv' ? fmt.brlK : fmt.int;
+    document.getElementById('t-tpv').textContent = st.med === 'tpv' ? 'Valor recebido por mês (TPV)' : 'Quantidade de recebimentos por mês (TPN)';
+    cTpv.data.labels = labels;
+    cTpv.data.datasets[0].data = M.map((x) => x[k]);
+    cTpv.data.datasets[1].data = M.map((x) => x[k + '_fintech']);
+    cTpv.data.datasets.forEach((d) => (d.fmt = st.med === 'tpv' ? fmt.brl : fmt.int));
+    cTpv.options.scales.y.ticks.callback = (v) => f(v);
+    cTpv.options.plugins.tooltip.callbacks.label = (c) => ` ${c.dataset.label}: ${st.med === 'tpv' ? fmt.brl(c.parsed.y) : fmt.int(c.parsed.y)}`;
+    cTpv.options.plugins.tooltip.callbacks.footer = (it) => { const x = M[it[0].dataIndex]; return `Fintech: ${fmt.pct(100 * x[k + '_fintech'] / x[k])} do total`; };
+    cTpv.update();
+
+    cClin.data.labels = labels; cClin.data.datasets[0].data = M.map((x) => x.clinicas_fintech); cClin.update();
+    const prev = (i) => D.mensal[D.mensal.indexOf(M[i]) - 1];
+    const churn = M.map((x, i) => (prev(i) && x.churn_fintech ? 100 * x.churn_fintech / prev(i).clinicas_fintech : null));
+    cChurn.data.labels = labels; cChurn.data.datasets[0].data = churn; cChurn.data.datasets[0].n = M.map((x) => x.churn_fintech); cChurn.update();
+  }
+  segmented(document.getElementById('f-per'), (v) => { st.per = v; update(); });
+  segmented(document.getElementById('f-med'), (v) => { st.med = v; update(); });
+  update();
+
+  const totQ = D.formas.reduce((s, x) => s + x.qtd, 0);
+  document.getElementById('t-formas').innerHTML = '<thead><tr><th>Forma de pagamento</th><th>Recebimentos</th><th>% do total</th><th>Valor</th><th>Ticket médio</th><th>% via fintech</th></tr></thead><tbody>' +
+    D.formas.map((x) => `<tr><td>${x.forma}</td><td>${fmt.int(x.qtd)}</td><td>${fmt.pct(100 * x.qtd / totQ)}</td><td>${fmt.brlK(x.valor)}</td><td>${fmt.brl(x.valor / x.qtd)}</td><td>${fmt.pct(100 * x.pct_fintech)}</td></tr>`).join('') + '</tbody>';
+
+  tableToggle(document.getElementById('c-tpv'), () => cTpv);
+  tableToggle(document.getElementById('c-clin'), () => cClin);
+  tableToggle(document.getElementById('c-churn'), () => cChurn, fmt.pct);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retenção de Clientes por Coorte | Guilherme Angnes</title>
+  <meta name="description" content="Análise de coortes de clientes de um SaaS: curva de retenção, efeito de um novo onboarding e motivos de cancelamento." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="analise-leads.html">Leads</a></li>
+      <li><a href="analise-receita.html">Receita</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar aos projetos</a>
+    <span class="eyebrow">Customer Success · Estudo de caso</span>
+    <h1>Retenção de Clientes por Coorte</h1>
+    <p class="lead">Em julho de 2025 a empresa lançou um onboarding assistido para novas clínicas. A pergunta da diretoria: <strong>isso reduziu os cancelamentos?</strong> Agrupei os clientes pelo mês de entrada (coortes) e acompanhei quantos continuavam ativos a cada mês.</p>
+    <div class="meta">
+      <div><b>Onde foi criada</b><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></div>
+      <div><b>Ferramentas</b>SQL · Python (pandas) · Power BI</div>
+      <div><b>Período</b>coortes de jan/2025 a nov/2026</div>
+      <div><b>Público</b>Diretoria e Customer Success</div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Análise criada com <strong>Claude Code</strong> (HTML + JavaScript), a partir das consultas SQL e da lógica de coortes. Dados <strong>simulados</strong> de uma empresa fictícia (“Sorrir Tech”).</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <div class="kpi-row">
+      <div class="kpi" id="k-m3"><div class="label">Retenção no 3º mês (após onboarding)</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-m6"><div class="label">Retenção no 6º mês (após onboarding)</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-churn"><div class="label">Cancelamento mensal nos 3 primeiros meses</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-salvos"><div class="label">Clientes preservados no 6º mês</div><div class="value">—</div><div class="delta"></div></div>
+    </div>
+
+    <div class="card" id="c-cohort">
+      <div class="card-head">
+        <div><h3>Matriz de coortes</h3><p>Cada linha é o mês de entrada; cada coluna, os meses de vida do cliente. ◆ = após o novo onboarding</p></div>
+        <span class="seg" id="f-modo">
+          <button data-value="pct" aria-pressed="true">% retidos</button>
+          <button data-value="abs" aria-pressed="false">Clientes ativos</button>
+        </span>
+      </div>
+      <div class="cohort-wrap"><table class="cohort" id="cohort"></table></div>
+      <div class="scale"><span>menor retenção</span><span class="bar"></span><span>maior retenção</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="c-curva">
+        <div class="card-head">
+          <div><h3>Curva de retenção média</h3><p>% de clientes ativos por mês de vida, ponderado pelo tamanho da coorte</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Linhas: curva de retenção antes e depois do onboarding"></canvas></div>
+        <p class="caveat">Meses com menos de 3 coortes de base não são exibidos.</p>
+      </div>
+      <div class="card" id="c-motivos">
+        <div class="card-head">
+          <div><h3>Motivos de cancelamento</h3><p>% dos cancelamentos com motivo informado</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras horizontais: motivos de cancelamento"></canvas></div>
+      </div>
+    </div>
+
+    <h2>Principais achados</h2>
+    <div class="insights">
+      <div class="insight"><h4>O onboarding funcionou</h4><p>A retenção no 3º mês subiu de cerca de 62% para 78%. A diferença aparece logo no início e se mantém: a curva nova fica acima da antiga em todos os meses.</p></div>
+      <div class="insight"><h4>O risco está nos 90 primeiros dias</h4><p>Depois do 3º mês, as duas curvas caem no mesmo ritmo. Ou seja, o esforço de retenção rende mais quando concentrado na entrada do cliente.</p></div>
+      <div class="insight"><h4>Preço e usabilidade lideram</h4><p>Mais da metade dos cancelamentos cita orçamento ou dificuldade de uso — dois pontos que um plano de entrada e um treinamento melhor atacam diretamente.</p></div>
+    </div>
+
+    <h2>Recomendações</h2>
+    <div class="prose">
+      <p>1. <strong>Manter e escalar o onboarding assistido</strong>; o ganho de retenção paga o custo do time.<br>
+      2. <strong>Criar um alerta de risco nos primeiros 90 dias</strong> (ex.: clínica que não agendou consultas no sistema na 2ª semana).<br>
+      3. <strong>Testar um plano de entrada</strong> para clínicas pequenas, que hoje cancelam por preço.</p>
+    </div>
+
+    <h2>Como foi construído</h2>
+    <div class="prose">
+      <p>A matriz de coortes é montada em SQL: cada cliente recebe o mês de entrada e, para cada mês seguinte, verifica-se se a assinatura ainda estava ativa. Em Python comparei as curvas antes e depois do lançamento, ponderando pelo tamanho de cada coorte.</p>
+      <details class="sql" open>
+        <summary>Consulta SQL: matriz de coortes</summary>
+<pre class="code"><span class="k">WITH</span> coorte <span class="k">AS</span> (
+  <span class="k">SELECT</span> cliente_id,
+         date_trunc(<span class="s">'month'</span>, inicio_assinatura) <span class="k">AS</span> mes_coorte,
+         date_trunc(<span class="s">'month'</span>, <span class="k">COALESCE</span>(cancelado_em, current_date)) <span class="k">AS</span> mes_fim
+  <span class="k">FROM</span>   billing.assinaturas
+),
+meses <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.mes_coorte,
+         c.cliente_id,
+         m.mes,
+         months_between(m.mes, c.mes_coorte) <span class="k">AS</span> idade
+  <span class="k">FROM</span>   coorte c
+  <span class="k">JOIN</span>   calendario.meses m
+    <span class="k">ON</span>   m.mes <span class="k">BETWEEN</span> c.mes_coorte <span class="k">AND</span> c.mes_fim
+)
+<span class="k">SELECT</span> mes_coorte,
+       idade,
+       <span class="k">COUNT</span>(<span class="k">DISTINCT</span> cliente_id)                       <span class="k">AS</span> ativos,
+       ativos / <span class="k">FIRST_VALUE</span>(ativos) <span class="k">OVER</span> (
+         <span class="k">PARTITION BY</span> mes_coorte <span class="k">ORDER BY</span> idade)   <span class="k">AS</span> retencao
+<span class="k">FROM</span>   meses
+<span class="k">GROUP BY</span> 1, 2
+<span class="k">ORDER BY</span> 1, 2;</pre>
+      </details>
+      <p class="small">Dados gerados por <a href="dados/gerar_dados.py">dados/gerar_dados.py</a>.</p>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="analise-leads.html"><i class="fa-solid fa-arrow-left"></i> Anterior: Leads</a>
+      <a class="btn btn-primary" href="analise-receita.html">Próximo: Receita recorrente <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/retencao.js"></script>
+<script>
+(function () {
+  const { SERIES, SEQ, fmt, tableToggle, setKpi, segmented } = Painel;
+  const D = window.RETENCAO;
+  const C = D.coortes;
+  const MARCO = D.marco.mes;
+  const pre = C.filter((c) => c.coorte < MARCO), pos = C.filter((c) => c.coorte >= MARCO);
+  const maxIdade = Math.max(...C.map((c) => c.retencao.length - 1));
+
+  // média ponderada pelo tamanho da coorte; exige pelo menos 3 coortes
+  function media(grupo, m) {
+    const v = grupo.filter((c) => c.retencao[m] != null);
+    if (v.length < 3) return null;
+    const n = v.reduce((s, c) => s + c.novos, 0);
+    return v.reduce((s, c) => s + c.retencao[m] * c.novos, 0) / n;
+  }
+
+  // --- KPIs -------------------------------------------------------------------
+  const m3a = media(pre, 3), m3b = media(pos, 3), m6a = media(pre, 6), m6b = media(pos, 6);
+  setKpi('k-m3', fmt.pct(m3b), m3b - m3a, `+${(m3b - m3a).toFixed(1).replace('.', ',')} p.p. vs antes (${fmt.pct(m3a)})`);
+  setKpi('k-m6', fmt.pct(m6b), m6b - m6a, `+${(m6b - m6a).toFixed(1).replace('.', ',')} p.p. vs antes (${fmt.pct(m6a)})`);
+  const churn3 = (r) => (1 - Math.cbrt(r / 100)) * 100;
+  setKpi('k-churn', fmt.pct(churn3(m3b)), churn3(m3a) - churn3(m3b), `caiu de ${fmt.pct(churn3(m3a))} ao mês`, 'down');
+  const elegiveis = pos.filter((c) => c.retencao[6] != null);
+  const salvos = elegiveis.reduce((s, c) => s + c.novos * (m6b - m6a) / 100, 0);
+  setKpi('k-salvos', '≈ ' + fmt.int(salvos), 1, `em ${elegiveis.length} coortes, vs a retenção anterior`);
+
+  // --- Heatmap ----------------------------------------------------------------
+  const tbl = document.getElementById('cohort');
+  const tip = document.getElementById('tip');
+  const cor = (p) => { // escala sequencial 40% → 100%
+    const t = Math.max(0, Math.min(1, (p - 40) / 60));
+    return SEQ[Math.round(t * (SEQ.length - 1))];
+  };
+  function renderCohort(modo) {
+    let h = '<thead><tr><th style="text-align:left">Coorte</th><th>Novos</th>';
+    for (let m = 0; m <= maxIdade; m++) h += `<th>M${m}</th>`;
+    h += '</tr></thead><tbody>';
+    C.forEach((c) => {
+      h += `<tr class="${c.coorte >= MARCO ? 'mark' : ''}"><td class="lbl">${fmt.mes(c.coorte)}</td><td class="n">${c.novos}</td>`;
+      for (let m = 0; m <= maxIdade; m++) {
+        const p = c.retencao[m];
+        if (p == null) { h += '<td></td>'; continue; }
+        const ativos = Math.round(c.novos * p / 100);
+        const txt = modo === 'pct' ? Math.round(p) : ativos;
+        const dark = p >= 72; // texto branco sobre azuis escuros
+        h += `<td style="background:${cor(p)};color:${dark ? '#fff' : '#0b0b0b'}" data-tip="${fmt.mes(c.coorte)} · mês ${m}: ${fmt.pct(p)} (${ativos} de ${c.novos})">${txt}</td>`;
+      }
+      h += '</tr>';
+    });
+    tbl.innerHTML = h + '</tbody>';
+  }
+  tbl.addEventListener('mousemove', (e) => {
+    const td = e.target.closest('td[data-tip]');
+    if (!td) { tip.style.opacity = 0; return; }
+    tip.textContent = td.dataset.tip;
+    tip.style.left = e.clientX + 12 + 'px';
+    tip.style.top = e.clientY + 12 + 'px';
+    tip.style.opacity = 1;
+  });
+  tbl.addEventListener('mouseleave', () => (tip.style.opacity = 0));
+  segmented(document.getElementById('f-modo'), renderCohort);
+  renderCohort('pct');
+
+  // --- Curvas -----------------------------------------------------------------
+  const labels = [], a = [], b = [];
+  for (let m = 0; m <= maxIdade; m++) {
+    const va = media(pre, m), vb = media(pos, m);
+    if (va == null && vb == null) continue;
+    labels.push('M' + m); a.push(va); b.push(vb);
+  }
+  const ponto = (c) => ({ borderColor: c, backgroundColor: c, pointBackgroundColor: c, pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 3 });
+  const cCurva = new Chart(document.querySelector('#c-curva canvas'), {
+    type: 'line',
+    data: { labels, datasets: [
+      { label: 'Depois do onboarding (jul/25 em diante)', data: b, ...ponto(SERIES[0]), fmt: fmt.pct },
+      { label: 'Antes (jan–jun/25)', data: a, ...ponto(SERIES[1]), fmt: fmt.pct },
+    ] },
+    options: {
+      scales: { y: { min: 40, max: 100, ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } },
+      plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label.split(' (')[0]}: ${fmt.pct(c.parsed.y)}` } } },
+    },
+  });
+
+  const cMot = new Chart(document.querySelector('#c-motivos canvas'), {
+    type: 'bar',
+    data: { labels: D.motivos.map((m) => m[0]), datasets: [{ label: '% dos cancelamentos', data: D.motivos.map((m) => m[1]), backgroundColor: SERIES[0], fmt: (v) => v + '%' }] },
+    options: {
+      indexAxis: 'y',
+      scales: { x: { beginAtZero: true, ticks: { callback: (v) => v + '%' } }, y: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${c.parsed.x}% dos cancelamentos` } } },
+      datasets: { bar: { categoryPercentage: .8, barPercentage: .85 } },
+    },
+  });
+
+  tableToggle(document.getElementById('c-curva'), () => cCurva, fmt.pct);
+  tableToggle(document.getElementById('c-motivos'), () => cMot);
+})();
+</script>
+</body>
+</html>
