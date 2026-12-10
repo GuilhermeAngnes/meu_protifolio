@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OKR — Emissão de Cobranças | Guilherme Angnes</title>
+  <meta name="description" content="Acompanhamento do OKR de cobranças integradas: clínicas emitindo, meta, formas de pagamento, planos e clínicas em risco." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar aos projetos</a>
+    <span class="eyebrow">OKR · Estudo de caso</span>
+    <h1>OKR — Emissão de Cobranças Integradas</h1>
+    <p class="lead">Em março de 2026 o sistema passou a emitir cobranças (Pix, boleto e link de cartão) direto da ficha do paciente. O OKR do time era chegar a <strong>1.200 clínicas emitindo cobranças por mês</strong>. Este painel acompanha a meta e aponta quais clínicas precisam de ajuda para começar a usar.</p>
+    <div class="meta">
+      <div><b>Onde foi criada</b><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></div>
+      <div><b>Ferramentas</b>SQL · Power BI (DAX)</div>
+      <div><b>Período</b>mar – nov/2026</div>
+      <div><b>Público</b>Produto, Customer Success e Diretoria</div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Painel original no <strong>Power BI</strong> (páginas “Cobranças Integradas” e “Assinantes”). Aqui ele foi refeito na web com dados <strong>simulados</strong>; clínicas e valores são fictícios.</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <div class="kpi-row">
+      <div class="kpi" id="k-okr"><div class="label">Clínicas emitindo em nov/26 · meta 1.200</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-cob"><div class="label">Cobranças emitidas</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-val"><div class="label">Valor total cobrado</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-tkt"><div class="label">Ticket médio</div><div class="value">—</div><div class="delta flat"></div></div>
+    </div>
+
+    <div class="card" id="c-okr">
+      <div class="card-head">
+        <div><h3>Clínicas emitindo cobranças × meta do OKR</h3><p>Clínicas com ao menos 1 cobrança emitida no mês</p></div>
+        <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+      </div>
+      <div class="chart-box"><canvas aria-label="Barras: clínicas emitindo cobranças por mês, com linha da meta"></canvas></div>
+    </div>
+
+    <div class="toolbar" role="group" aria-label="Abrir por">
+      <label>Abrir cobranças por
+        <span class="seg" id="f-dim">
+          <button data-value="formas" aria-pressed="true">Forma de pagamento</button>
+          <button data-value="planos" aria-pressed="false">Plano da clínica</button>
+        </span>
+      </label>
+    </div>
+    <div class="grid-2">
+      <div class="card" id="c-dim">
+        <div class="card-head">
+          <div><h3 id="t-dim">Cobranças por forma de pagamento</h3><p>% das cobranças emitidas</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box short"><canvas aria-label="Barras horizontais: participação nas cobranças"></canvas></div>
+      </div>
+      <div class="card" id="c-tkt">
+        <div class="card-head">
+          <div><h3>Ticket médio</h3><p>Valor médio por cobrança, em R$</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box short"><canvas aria-label="Barras horizontais: ticket médio"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h3>Clínicas que precisam de atenção</h3><p>Assinantes há mais de 7 dias com menos de 2 cobranças emitidas · lista usada pelo time de CS</p></div>
+      </div>
+      <div class="table-wrap"><table class="data-table" id="t-risco"></table></div>
+    </div>
+
+    <h2>Principais achados</h2>
+    <div class="insights">
+      <div class="insight"><h4>Meta batida em out/nov</h4><p>A adoção cresceu rápido nos dois primeiros meses e passou de 1.200 clínicas em outubro. O ritmo desacelerou, então a próxima meta precisa de novas ações.</p></div>
+      <div class="insight"><h4>Pix lidera em volume</h4><p>Quase metade das cobranças é via Pix, mas o boleto e o link de cartão têm ticket maior, porque são usados em tratamentos parcelados.</p></div>
+      <div class="insight"><h4>Lista de ação, não só número</h4><p>Além de mostrar o OKR, o painel gera a lista de clínicas paradas. O time de CS liga para elas na primeira semana, quando a chance de ativação é maior.</p></div>
+    </div>
+
+    <h2>Como foi construído</h2>
+    <div class="prose">
+      <p>As cobranças e as assinaturas vêm do banco do sistema. Em SQL montei uma tabela por clínica e mês; no Power BI criei as medidas do OKR, o ticket médio e a regra da lista de risco.</p>
+      <details class="sql" open>
+        <summary>Consulta SQL: lista de clínicas em risco</summary>
+<pre class="code"><span class="k">SELECT</span> a.id_clinica,
+       a.plano,
+       current_date - a.inicio_assinatura          <span class="k">AS</span> dias_assinatura,
+       <span class="k">COUNT</span>(c.id_cobranca)                        <span class="k">AS</span> cobrancas
+<span class="k">FROM</span>   assinaturas a
+<span class="k">LEFT JOIN</span> cobrancas c <span class="k">ON</span> c.id_clinica = a.id_clinica
+<span class="k">WHERE</span>  a.status = <span class="s">'ativa'</span>
+  <span class="k">AND</span>  current_date - a.inicio_assinatura &gt; 7
+<span class="k">GROUP BY</span> 1, 2, 3
+<span class="k">HAVING</span> <span class="k">COUNT</span>(c.id_cobranca) &lt; 2
+<span class="k">ORDER BY</span> dias_assinatura <span class="k">DESC</span>;</pre>
+      </details>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="analise-recebimentos.html"><i class="fa-solid fa-arrow-left"></i> Anterior: Recebimentos</a>
+      <a class="btn btn-primary" href="painel-financeiro.html">Próximo: Painel Financeiro <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/cobrancas.js"></script>
+<script>
+(function () {
+  const { SERIES, fmt, tableToggle, setKpi, segmented } = Painel;
+  const D = window.COBRANCAS;
+  const M = D.mensal, ult = M[M.length - 1];
+  const cob = M.reduce((s, x) => s + x.cobrancas, 0), val = M.reduce((s, x) => s + x.valor, 0);
+  setKpi('k-okr', fmt.int(ult.clinicas), ult.clinicas - D.meta, `${fmt.pct(100 * ult.clinicas / D.meta)} da meta`);
+  setKpi('k-cob', fmt.int(cob), 0, `desde ${fmt.mes(M[0].mes)}`);
+  setKpi('k-val', fmt.brlK(val), 0, `${fmt.brlK(val / M.length)} por mês, em média`);
+  setKpi('k-tkt', fmt.brl(val / cob), 0, 'valor ÷ cobranças');
+
+  const metaLinha = { id: 'meta', afterDatasetsDraw(ch) {
+    const y = ch.scales.y.getPixelForValue(D.meta), { left, right } = ch.chartArea, ctx = ch.ctx;
+    ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = '#191919'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = '#191919'; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Meta do OKR: ' + fmt.int(D.meta), left + 6, y - 6); ctx.restore();
+  } };
+  const cOkr = new Chart(document.querySelector('#c-okr canvas'), {
+    type: 'bar',
+    data: { labels: M.map((x) => fmt.mes(x.mes)), datasets: [{ label: 'Clínicas emitindo', data: M.map((x) => x.clinicas), backgroundColor: M.map((x) => (x.clinicas >= D.meta ? SERIES[0] : '#9dc8f7')) }] },
+    options: {
+      scales: { y: { beginAtZero: true, suggestedMax: 1400 }, x: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.int(c.parsed.y)} clínicas · ${fmt.pct(100 * c.parsed.y / D.meta)} da meta`, afterLabel: (c) => ` ${fmt.int(M[c.dataIndex].cobrancas)} cobranças emitidas` } } },
+      datasets: { bar: { categoryPercentage: .8, barPercentage: .9 } },
+    },
+    plugins: [metaLinha],
+  });
+
+  const opts = (fmtX, label) => ({
+    indexAxis: 'y',
+    scales: { x: { beginAtZero: true, ticks: { callback: fmtX } }, y: { grid: { display: false } } },
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label } } },
+    datasets: { bar: { categoryPercentage: .75, barPercentage: .85 } },
+  });
+  const cDim = new Chart(document.querySelector('#c-dim canvas'), { type: 'bar', data: { labels: [], datasets: [{ label: '% das cobranças', data: [], backgroundColor: SERIES[0], fmt: fmt.pct }] }, options: opts((v) => v + '%', (c) => ` ${fmt.pct(c.parsed.x)} das cobranças`) });
+  const cTkt = new Chart(document.querySelector('#c-tkt canvas'), { type: 'bar', data: { labels: [], datasets: [{ label: 'Ticket médio', data: [], backgroundColor: SERIES[0], fmt: fmt.brl }] }, options: opts((v) => 'R$ ' + v, (c) => ` ${fmt.brl(c.parsed.x)} por cobrança`) });
+  function porDim(dim) {
+    const L = D[dim], tot = L.reduce((s, x) => s + x.cobrancas, 0);
+    document.getElementById('t-dim').textContent = dim === 'formas' ? 'Cobranças por forma de pagamento' : 'Cobranças por plano da clínica';
+    cDim.data.labels = cTkt.data.labels = L.map((x) => x.nome);
+    cDim.data.datasets[0].data = L.map((x) => 100 * x.cobrancas / tot);
+    cTkt.data.datasets[0].data = L.map((x) => Math.round(x.valor / x.cobrancas));
+    cDim.update(); cTkt.update();
+  }
+  segmented(document.getElementById('f-dim'), porDim);
+  porDim('formas');
+
+  const R = [...D.risco].sort((a, b) => b.dias - a.dias);
+  document.getElementById('t-risco').innerHTML = '<thead><tr><th>Clínica</th><th>Plano</th><th>Dias de assinatura</th><th>Cobranças emitidas</th><th>Prioridade</th></tr></thead><tbody>' +
+    R.map((x) => {
+      const alta = x.dias > 30 && x.cobrancas === 0;
+      return `<tr><td>${x.clinica}</td><td>${x.plano}</td><td>${x.dias}</td><td>${x.cobrancas}</td><td>${alta ? '<span style="color:var(--bad);font-weight:600">● Alta</span>' : '<span style="color:var(--ink-2)">○ Normal</span>'}</td></tr>`;
+    }).join('') + '</tbody>';
+
+  tableToggle(document.getElementById('c-okr'), () => cOkr);
+  tableToggle(document.getElementById('c-dim'), () => cDim, fmt.pct);
+  tableToggle(document.getElementById('c-tkt'), () => cTkt, fmt.brl);
+})();
+</script>
+</body>
+</html>

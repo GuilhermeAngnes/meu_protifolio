@@ -87,3 +87,7 @@ details.sql summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
   .kpi .value { font-size: 1.4rem; }
   .chart-box { height: 260px; }
 }
+.kpi-row.kpi-5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1000px) { .kpi-row.kpi-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .kpi-row.kpi-5 { grid-template-columns: repeat(2, 1fr); } }
+.meta .origin { margin-top: 2px; }

@@ -29,6 +29,7 @@
   if (window.Chart) {
     Chart.defaults.font.family = getComputedStyle(document.documentElement).fontFamily;
     Chart.defaults.font.size = 12;
+    Chart.defaults.locale = 'pt-BR';
     Chart.defaults.color = INK.secondary;
     Chart.defaults.borderColor = INK.grid;
     Chart.defaults.maintainAspectRatio = false;
@@ -94,7 +95,7 @@
     const d = el.querySelector('.delta');
     if (d) {
       d.className = 'delta ' + (delta > 0.05 ? 'up' : delta < -0.05 ? 'down' : 'flat');
-      const seta = arrow ? (arrow === 'up' ? '▲ ' : '▼ ') : (delta > 0.05 ? '▲ ' : delta < -0.05 ? '▼ ' : '● ');
+      const seta = arrow ? (arrow === 'up' ? '▲ ' : '▼ ') : delta === 0 ? '' : (delta > 0.05 ? '▲ ' : delta < -0.05 ? '▼ ' : '● ');
       d.textContent = seta + deltaText;
     }
   }

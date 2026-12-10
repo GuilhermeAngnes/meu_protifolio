@@ -152,3 +152,11 @@ footer.site { padding: 32px 0; color: var(--ink-3); font-size: .875rem; text-ali
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* --- Origem da análise (onde foi criada) --------------------------------- */
+.origin { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .76rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.origin.pbi { background: #fff3cc; color: #6b4a00; }
+.origin.cc { background: #fbe9df; color: #8a3410; }
+.origin.mix { background: #eef0f3; color: #3d434c; }
+.project .origin-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.legend-origin { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; font-size: .875rem; color: var(--ink-2); margin: -16px 0 24px; }

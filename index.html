@@ -7,7 +7,7 @@
   <meta name="description" content="Portfólio de Guilherme Angnes, Analista de Dados: painéis em Power BI, SQL, Python e estudos de caso interativos." />
   <meta property="og:title" content="Guilherme Angnes | Analista de Dados" />
   <meta property="og:description" content="Painéis, SQL e Python para transformar dados em decisões. Veja os estudos de caso interativos." />
-  <meta property="og:image" content="images/proj_leads.jpg" />
+  <meta property="og:image" content="images/proj_painel_financeiro.jpg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="assets/portfolio.css">
 </head>
@@ -47,7 +47,7 @@
   </div>
   <div class="container">
     <div class="stats" style="grid-column: 1 / -1">
-      <div class="stat"><strong>3</strong><span>estudos de caso interativos</span></div>
+      <div class="stat"><strong>7</strong><span>estudos de caso interativos</span></div>
       <div class="stat"><strong>5</strong><span>ferramentas de BI no dia a dia</span></div>
       <div class="stat"><strong>SQL + Python</strong><span>da extração à análise</span></div>
       <div class="stat"><strong>SaaS · Saúde</strong><span>setor de atuação</span></div>
@@ -94,7 +94,7 @@
       <div class="skill">
         <div class="ic"><i class="fa-solid fa-gears"></i></div>
         <h3>Ferramentas</h3>
-        <ul><li>Git, GitHub e GitLab</li><li>Ambientes cloud (AWS)</li><li>Docker (básico)</li></ul>
+        <ul><li>Claude Code (painéis web e automação)</li><li>Git, GitHub e GitLab</li><li>Ambientes cloud (AWS)</li><li>Docker (básico)</li></ul>
       </div>
       <div class="skill">
         <div class="ic"><i class="fa-solid fa-lightbulb"></i></div>
@@ -111,65 +111,113 @@
     <div class="section-head">
       <span class="eyebrow">Projetos</span>
       <h2>Estudos de caso</h2>
-      <p>Cada projeto parte de uma pergunta de negócio e termina em recomendações. Os painéis são interativos: filtre, passe o mouse e veja a tabela de dados.</p>
+      <p>Cada projeto parte de uma pergunta de negócio e termina em recomendações. Os painéis são interativos: filtre, passe o mouse e veja a tabela de dados. Cada card indica onde a análise foi criada.</p>
+    </div>
+
+    <div class="legend-origin">
+      <strong style="color:var(--ink)">Onde cada análise foi criada:</strong>
+      <span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span> painel original feito no Power BI (dados internos), refeito aqui com dados simulados</span>
+      <span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span> painel web (HTML + JavaScript) criado com Claude Code a partir das minhas consultas SQL</span>
     </div>
 
     <div class="filters" role="group" aria-label="Filtrar projetos">
       <button aria-pressed="true" data-f="">Todos</button>
+      <button aria-pressed="false" data-f="powerbi">Criados no Power BI</button>
+      <button aria-pressed="false" data-f="claudecode">Criados com Claude Code</button>
+      <button aria-pressed="false" data-f="financeiro">Financeiro</button>
+      <button aria-pressed="false" data-f="produto">Produto</button>
       <button aria-pressed="false" data-f="marketing">Marketing</button>
       <button aria-pressed="false" data-f="cs">Customer Success</button>
-      <button aria-pressed="false" data-f="financeiro">Financeiro</button>
-      <button aria-pressed="false" data-f="powerbi">Power BI</button>
-      <button aria-pressed="false" data-f="python">Python</button>
     </div>
 
     <div class="projects">
-      <a class="project" href="projetos/analise-leads.html" data-tags="marketing powerbi sql">
+      <a class="project" href="projetos/painel-financeiro.html" data-tags="claudecode financeiro sql">
+        <div class="thumb"><img src="images/proj_painel_financeiro.jpg" alt="Painel financeiro escuro com funil de configuração fiscal" loading="lazy"></div>
+        <div class="body">
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Financeiro · Fiscal</span><span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></span></div>
+          <h3>Painel Financeiro — Configuração Fiscal</h3>
+          <p>Painel web com filtros, tema claro/escuro, funil de configuração fiscal, taxa de conclusão por mês e checagens automáticas de qualidade dos dados.</p>
+          <div class="kpis"><div><b>3 etapas</b>de funil</div><div><b>5</b>checagens de dados</div></div>
+          <div class="tags"><span>SQL</span><span>HTML + JS</span><span>Chart.js</span></div>
+          <span class="more">Abrir painel →</span>
+        </div>
+      </a>
+      <a class="project" href="projetos/analise-nfse.html" data-tags="powerbi produto sql">
+        <div class="thumb"><img src="images/proj_nfse.jpg" alt="Gráfico de notas fiscais compradas e emitidas por mês" loading="lazy"></div>
+        <div class="body">
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Produto</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></span></div>
+          <h3>Impacto da NFS-e no Portal Nacional</h3>
+          <p>Mede a compra de pacotes de notas fiscais, quanto foi realmente emitido e a adoção por estado e cidade após o padrão nacional.</p>
+          <div class="kpis"><div><b>1.450</b>clínicas compradoras</div><div><b>75%</b>das notas usadas</div></div>
+          <div class="tags"><span>Power BI</span><span>DAX</span><span>SQL</span></div>
+          <span class="more">Ver estudo de caso →</span>
+        </div>
+      </a>
+      <a class="project" href="projetos/analise-recebimentos.html" data-tags="powerbi financeiro sql">
+        <div class="thumb"><img src="images/proj_recebimentos.jpg" alt="Gráfico de valores recebidos pelas clínicas e pela fintech" loading="lazy"></div>
+        <div class="body">
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Fintech</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></span></div>
+          <h3>Recebimentos e Meios de Pagamento</h3>
+          <p>TPV e TPN das clínicas, quanto passa pela conta digital própria, formas de pagamento e churn financeiro mensal.</p>
+          <div class="kpis"><div><b>~40%</b>do valor via fintech</div><div><b>6</b>formas de pagamento</div></div>
+          <div class="tags"><span>Power BI</span><span>DAX</span><span>Databricks</span></div>
+          <span class="more">Ver estudo de caso →</span>
+        </div>
+      </a>
+      <a class="project" href="projetos/analise-cobrancas.html" data-tags="powerbi produto sql">
+        <div class="thumb"><img src="images/proj_cobrancas.jpg" alt="Gráfico de clínicas emitindo cobranças com linha da meta do OKR" loading="lazy"></div>
+        <div class="body">
+          <div class="origin-row"><span class="eyebrow" style="margin:0">OKR · Produto</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></span></div>
+          <h3>OKR — Emissão de Cobranças</h3>
+          <p>Acompanha a meta de clínicas emitindo cobranças integradas e gera a lista de clínicas paradas para o time de CS.</p>
+          <div class="kpis"><div><b>108%</b>da meta do OKR</div><div><b>111 mil</b>cobranças</div></div>
+          <div class="tags"><span>Power BI</span><span>DAX</span><span>SQL</span></div>
+          <span class="more">Ver estudo de caso →</span>
+        </div>
+      </a>
+      <a class="project" href="projetos/analise-leads.html" data-tags="powerbi claudecode marketing sql">
         <div class="thumb"><img src="images/analise_compartiva.jpg" alt="Painel em Power BI de análise comparativa de leads" loading="lazy"></div>
         <div class="body">
-          <span class="eyebrow" style="margin:0">Marketing</span>
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Marketing</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span> <span class="origin cc"><i class="fa-solid fa-terminal"></i> versão web</span></span></div>
           <h3>Análise Comparativa de Leads</h3>
-          <p>Painel que compara a entrada de leads mês a mês, com o mesmo mês do ano anterior e dia a dia, além do funil de conversão por canal.</p>
-          <div class="kpis"><div><b>+21%</b>leads no ano</div><div><b>5 canais</b>comparados</div><div><b>5 etapas</b>de funil</div></div>
-          <div class="tags"><span>Power BI</span><span>SQL</span><span>Databricks</span><span>ETL</span></div>
+          <p>Compara a entrada de leads mês a mês, com o mesmo mês do ano anterior e dia a dia, além do funil de conversão por canal.</p>
+          <div class="kpis"><div><b>+21%</b>leads no ano</div><div><b>5 canais</b>comparados</div></div>
+          <div class="tags"><span>Power BI</span><span>SQL</span><span>Databricks</span></div>
           <span class="more">Ver painel interativo →</span>
         </div>
       </a>
-
-      <a class="project" href="projetos/analise-retencao.html" data-tags="cs python sql powerbi">
+      <a class="project" href="projetos/analise-retencao.html" data-tags="claudecode cs python sql">
         <div class="thumb"><img src="images/proj_retencao.jpg" alt="Matriz de coortes de retenção de clientes" loading="lazy"></div>
         <div class="body">
-          <span class="eyebrow" style="margin:0">Customer Success</span>
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Customer Success</span><span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></span></div>
           <h3>Retenção de Clientes por Coorte</h3>
           <p>Mede o efeito de um novo onboarding nos cancelamentos, acompanhando cada grupo de clientes desde o mês de entrada.</p>
           <div class="kpis"><div><b>+16 p.p.</b>retenção no 3º mês</div><div><b>23</b>coortes</div></div>
-          <div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span></div>
+          <div class="tags"><span>SQL</span><span>Python</span><span>HTML + JS</span></div>
           <span class="more">Ver estudo de caso →</span>
         </div>
       </a>
-
-      <a class="project" href="projetos/analise-receita.html" data-tags="financeiro sql powerbi">
+      <a class="project" href="projetos/analise-receita.html" data-tags="claudecode financeiro sql">
         <div class="thumb"><img src="images/proj_receita.jpg" alt="Gráfico de movimentações de receita recorrente" loading="lazy"></div>
         <div class="body">
-          <span class="eyebrow" style="margin:0">Financeiro</span>
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Financeiro</span><span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></span></div>
           <h3>Receita Recorrente Mensal (MRR)</h3>
           <p>Separa o MRR em novos clientes, upgrades, downgrades e cancelamentos para mostrar de onde vem o crescimento.</p>
           <div class="kpis"><div><b>+41%</b>MRR em 12 meses</div><div><b>+19%</b>ticket médio</div></div>
-          <div class="tags"><span>SQL</span><span>Databricks</span><span>Power BI</span></div>
+          <div class="tags"><span>SQL</span><span>Databricks</span><span>HTML + JS</span></div>
           <span class="more">Ver estudo de caso →</span>
         </div>
       </a>
-
       <div class="project" data-tags="python" style="justify-content:center;background:var(--plane);border-style:dashed">
         <div class="body" style="justify-content:center;text-align:center;align-items:center">
-          <div class="ic" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.3rem"><i class="fa-brands fa-python"></i></div>
+          <div style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.3rem"><i class="fa-brands fa-python"></i></div>
           <h3>Dados e código abertos</h3>
-          <p>Os dados dos estudos de caso são simulados em Python (pandas e numpy), com sazonalidade, tendência e funil realistas. O código está no repositório.</p>
+          <p>Os dados de todos os estudos de caso são simulados em Python (pandas e numpy), com sazonalidade, tendência e funil realistas. O código está no repositório.</p>
           <a class="btn btn-ghost" href="projetos/dados/gerar_dados.py"><i class="fa-solid fa-code"></i> Ver script</a>
         </div>
       </div>
     </div>
-    <p class="small muted" style="margin-top:20px"><i class="fa-solid fa-circle-info"></i> Para preservar a confidencialidade, os números e a empresa dos estudos de caso são fictícios. Os métodos e a estrutura dos painéis são os mesmos que uso no trabalho.</p>
+    <p class="small muted" style="margin-top:20px"><i class="fa-solid fa-circle-info"></i> Para preservar a confidencialidade, os números e o nome da empresa são fictícios (“Sorrir Tech”). Os métodos, as medidas e a estrutura dos painéis são os mesmos que uso no trabalho.</p>
   </div>
 </section>
 
@@ -184,7 +232,7 @@
       <div class="step"><h3>Entender</h3><p>Converso com a área para definir a pergunta de negócio e o indicador que responde a ela.</p></div>
       <div class="step"><h3>Extrair e tratar</h3><p>Busco os dados com SQL (Databricks, PostgreSQL, SQL Server), trato e valido em Python.</p></div>
       <div class="step"><h3>Analisar</h3><p>Comparo períodos, segmentos e coortes; separo o que é tendência do que é sazonalidade.</p></div>
-      <div class="step"><h3>Comunicar</h3><p>Entrego painéis em Power BI e um resumo com achados e recomendações claras.</p></div>
+      <div class="step"><h3>Comunicar</h3><p>Entrego painéis em Power BI ou painéis web criados com Claude Code, com achados e recomendações claras.</p></div>
     </div>
   </div>
 </section>

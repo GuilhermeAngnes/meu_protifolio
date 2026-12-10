@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Impacto da NFS-e Nacional | Guilherme Angnes</title>
+  <meta name="description" content="Análise do impacto do Portal Nacional da NFS-e: compra de pacotes de notas, emissão e uso por estado e cidade." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar aos projetos</a>
+    <span class="eyebrow">Produto · Estudo de caso</span>
+    <h1>Impacto da NFS-e no Portal Nacional</h1>
+    <p class="lead">Com a adoção do padrão nacional da Nota Fiscal de Serviço eletrônica em 2026, as clínicas passaram a comprar pacotes de notas dentro do sistema. O time de produto queria saber <strong>quantas clínicas compraram, quanto do que foi comprado está sendo usado e onde a adoção é maior</strong>.</p>
+    <div class="meta">
+      <div><b>Onde foi criada</b><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></div>
+      <div><b>Ferramentas</b>SQL · Power BI (DAX)</div>
+      <div><b>Período</b>jan – nov/2026</div>
+      <div><b>Público</b>Produto e Diretoria</div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>O painel original foi feito no <strong>Power BI</strong>, com dados internos. Aqui ele foi refeito na web com dados <strong>simulados</strong> de uma empresa fictícia (“Sorrir Tech”).</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <div class="kpi-row kpi-5">
+      <div class="kpi" id="k-clin"><div class="label">Clínicas que compraram pacotes</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-pac"><div class="label">Pacotes adquiridos</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-comp"><div class="label">NFS-e compradas</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-emit"><div class="label">NFS-e emitidas</div><div class="value">—</div><div class="delta flat"></div></div>
+      <div class="kpi" id="k-uso"><div class="label">Uso das notas compradas</div><div class="value">—</div><div class="delta flat"></div></div>
+    </div>
+
+    <div class="card" id="c-mes">
+      <div class="card-head">
+        <div><h3>NFS-e compradas e emitidas por mês</h3><p>A diferença entre as barras é o saldo de notas que as clínicas ainda não usaram</p></div>
+        <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+      </div>
+      <div class="chart-box"><canvas aria-label="Barras agrupadas: notas compradas e emitidas por mês"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="c-uf">
+        <div class="card-head">
+          <div><h3>Clínicas, pacotes e emissões por UF</h3><p>Clique em uma barra para ver os números da UF</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box tall"><canvas aria-label="Barras horizontais: clínicas compradoras por estado"></canvas></div>
+        <p class="caveat" id="uf-detalhe">Selecione uma UF.</p>
+      </div>
+      <div class="card" id="c-uso">
+        <div class="card-head">
+          <div><h3>Uso das notas compradas por UF</h3><p>NFS-e emitidas ÷ NFS-e compradas · a linha tracejada é a média geral</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box tall"><canvas aria-label="Barras horizontais: percentual de uso das notas por estado"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" id="c-cid">
+      <div class="card-head">
+        <div><h3>Cidades com mais clínicas compradoras</h3><p>Top 12 cidades</p></div>
+      </div>
+      <div class="table-wrap" style="max-height:none"><table class="data-table" id="t-cid"></table></div>
+    </div>
+
+    <h2>Principais achados</h2>
+    <div class="insights">
+      <div class="insight"><h4>Pico de compras no 1º trimestre</h4><p>Fevereiro e março concentraram as compras, logo após a obrigatoriedade. Depois disso a demanda estabilizou em torno de 400 a 480 pacotes por mês.</p></div>
+      <div class="insight"><h4>1 em cada 4 notas ainda não foi usada</h4><p>Cerca de 75% das notas compradas foram emitidas. O uso cresceu mês a mês, mas há saldo parado, o que é oportunidade de engajamento e um alerta para a previsão de recompra.</p></div>
+      <div class="insight"><h4>Sul e Sudeste lideram</h4><p>SP, SC, PR e RS somam cerca de 65% das clínicas compradoras. Nos estados com uso abaixo da média, vale reforçar o tutorial de emissão.</p></div>
+    </div>
+
+    <h2>Como foi construído</h2>
+    <div class="prose">
+      <p>As compras vêm da loja interna do sistema e as notas, do módulo fiscal. Cruzei as duas fontes por clínica em SQL e criei as medidas em DAX no Power BI. A página tinha um botão para a documentação da análise no wiki interno.</p>
+      <details class="sql" open>
+        <summary>Medidas DAX usadas no painel original</summary>
+<pre class="code"><span class="c">-- Clínicas que compraram ao menos um pacote</span>
+Clinicas Adquiriram Pacotes =
+<span class="k">CALCULATE</span>( <span class="k">DISTINCTCOUNT</span>( notas[id_clinica] ), notas[id_compra] &lt;&gt; <span class="k">BLANK</span>() )
+
+<span class="c">-- Notas compradas = pacotes × notas por pacote</span>
+NFSe Compradas = <span class="k">SUMX</span>( compras, compras[qtd_pacotes] * compras[notas_por_pacote] )
+
+<span class="c">-- Uso das notas compradas</span>
+% Uso = <span class="k">DIVIDE</span>( [NFSe Emitidas], [NFSe Compradas] )</pre>
+      </details>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="analise-receita.html"><i class="fa-solid fa-arrow-left"></i> Anterior: Receita</a>
+      <a class="btn btn-primary" href="analise-recebimentos.html">Próximo: Recebimentos <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/nfse.js"></script>
+<script>
+(function () {
+  const { SERIES, fmt, tableToggle, setKpi } = Painel;
+  const D = window.NFSE;
+  const sum = (k) => D.mensal.reduce((s, x) => s + x[k], 0);
+  const comp = sum('compradas'), emit = sum('emitidas');
+  setKpi('k-clin', fmt.int(D.clinicas_compraram), 0, `${fmt.int(D.clinicas_emitiram_total)} já emitiram notas`);
+  setKpi('k-pac', fmt.int(sum('pacotes')), 0, 'pacotes de 50 notas');
+  setKpi('k-comp', fmt.int(comp), 0, `média de ${fmt.int(comp / D.clinicas_compraram)} por clínica`);
+  setKpi('k-emit', fmt.int(emit), 0, `${fmt.int(emit / D.mensal.length)} por mês, em média`);
+  setKpi('k-uso', fmt.pct(100 * emit / comp), 0, `${fmt.int(comp - emit)} notas em saldo`);
+
+  const cMes = new Chart(document.querySelector('#c-mes canvas'), {
+    type: 'bar',
+    data: { labels: D.mensal.map((x) => fmt.mes(x.mes)), datasets: [
+      { label: 'NFS-e compradas', data: D.mensal.map((x) => x.compradas), backgroundColor: SERIES[0] },
+      { label: 'NFS-e emitidas', data: D.mensal.map((x) => x.emitidas), backgroundColor: SERIES[1] },
+    ] },
+    options: {
+      scales: { y: { beginAtZero: true, ticks: { callback: (v) => fmt.int(v) } }, x: { grid: { display: false } } },
+      plugins: { tooltip: { callbacks: {
+        label: (c) => ` ${c.dataset.label}: ${fmt.int(c.parsed.y)}`,
+        footer: (it) => { const x = D.mensal[it[0].dataIndex]; return `Uso no mês: ${fmt.pct(100 * x.emitidas / x.compradas)} · ${fmt.int(x.pacotes)} pacotes`; },
+      } } },
+      datasets: { bar: { categoryPercentage: .75, barPercentage: .9, borderColor: '#fff', borderWidth: { left: 1, right: 1 } } },
+    },
+  });
+
+  const ufs = [...D.uf].sort((a, b) => b.clinicas - a.clinicas);
+  const det = document.getElementById('uf-detalhe');
+  const mostra = (u) => { det.innerHTML = `<strong>${u.uf}</strong>: ${fmt.int(u.clinicas)} clínicas · ${fmt.int(u.pacotes)} pacotes · ${fmt.int(u.compradas)} notas compradas · ${fmt.int(u.emitidas)} emitidas (${fmt.pct(100 * u.emitidas / u.compradas)})`; };
+  const cUf = new Chart(document.querySelector('#c-uf canvas'), {
+    type: 'bar',
+    data: { labels: ufs.map((u) => u.uf), datasets: [{ label: 'Clínicas compradoras', data: ufs.map((u) => u.clinicas), backgroundColor: SERIES[0] }] },
+    options: {
+      indexAxis: 'y', interaction: { mode: 'nearest', intersect: true, axis: 'y' },
+      scales: { x: { beginAtZero: true }, y: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.int(c.parsed.x)} clínicas` } } },
+      onClick: (e, els) => { if (els.length) mostra(ufs[els[0].index]); },
+      datasets: { bar: { categoryPercentage: .8, barPercentage: .85 } },
+    },
+  });
+  mostra(ufs[0]);
+
+  const media = 100 * emit / comp;
+  const usoUf = [...D.uf].map((u) => ({ uf: u.uf, v: 100 * u.emitidas / u.compradas })).sort((a, b) => b.v - a.v);
+  const linhaMedia = { id: 'media', afterDatasetsDraw(ch) {
+    const x = ch.scales.x.getPixelForValue(media), { top, bottom } = ch.chartArea, ctx = ch.ctx;
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = '#191919'; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+    ctx.setLineDash([]); ctx.fillStyle = '#191919'; ctx.font = '600 11px sans-serif'; ctx.fillText('média ' + fmt.pct(media), x + 4, top + 10); ctx.restore();
+  } };
+  const cUso = new Chart(document.querySelector('#c-uso canvas'), {
+    type: 'bar',
+    data: { labels: usoUf.map((u) => u.uf), datasets: [{ label: '% de uso', data: usoUf.map((u) => u.v), backgroundColor: usoUf.map((u) => (u.v >= media ? SERIES[0] : '#9dc8f7')), fmt: fmt.pct }] },
+    options: {
+      indexAxis: 'y',
+      scales: { x: { min: 0, max: 100, ticks: { callback: (v) => v + '%' } }, y: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.pct(c.parsed.x)} das notas compradas foram emitidas` } } },
+      datasets: { bar: { categoryPercentage: .8, barPercentage: .85 } },
+    },
+    plugins: [linhaMedia],
+  });
+
+  const cid = [...D.cidades].sort((a, b) => b.clinicas - a.clinicas);
+  document.getElementById('t-cid').innerHTML = '<thead><tr><th>Cidade</th><th>UF</th><th>Clínicas</th><th>Pacotes</th><th>NFS-e emitidas</th></tr></thead><tbody>' +
+    cid.map((c) => `<tr><td>${c.cidade}</td><td>${c.uf}</td><td>${fmt.int(c.clinicas)}</td><td>${fmt.int(c.pacotes)}</td><td>${fmt.int(c.emitidas)}</td></tr>`).join('') + '</tbody>';
+
+  tableToggle(document.getElementById('c-mes'), () => cMes);
+  tableToggle(document.getElementById('c-uf'), () => cUf);
+  tableToggle(document.getElementById('c-uso'), () => cUso, fmt.pct);
+})();
+</script>
+</body>
+</html>
