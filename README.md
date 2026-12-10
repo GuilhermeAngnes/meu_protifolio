@@ -8,6 +8,7 @@ Site estático (HTML, CSS e JavaScript puro), pronto para GitHub Pages.
 |---|---|
 | `index.html` | Página inicial: sobre, habilidades, projetos, processo e contato |
 | `assets/portfolio.css` | Estilos compartilhados |
+| `images/foto_perfil.jpg` | Foto de perfil (versão menor em `foto_perfil_sm.jpg`) |
 | `projetos/analise-leads.html` | Estudo de caso: comparação de leads (mês × mês, ano × ano, dia × dia) e funil por canal |
 | `projetos/analise-retencao.html` | Estudo de caso: retenção de clientes por coorte |
 | `projetos/analise-receita.html` | Estudo de caso: receita recorrente (MRR) e suas movimentações |

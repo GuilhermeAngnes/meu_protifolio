@@ -7,11 +7,22 @@
   <meta name="description" content="Portfólio de Guilherme Angnes, Analista de Dados: painéis em Power BI, SQL, Python e estudos de caso interativos." />
   <meta property="og:title" content="Guilherme Angnes | Analista de Dados" />
   <meta property="og:description" content="Painéis, SQL e Python para transformar dados em decisões. Veja os estudos de caso interativos." />
-  <meta property="og:image" content="images/proj_painel_financeiro.jpg" />
+  <meta property="og:image" content="images/foto_perfil.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1b64be" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" as="image" href="images/foto_perfil.jpg">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="assets/portfolio.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Guilherme Angnes","jobTitle":"Analista de Dados",
+   "image":"images/foto_perfil.jpg","sameAs":["https://www.linkedin.com/in/guilherme-angnes-170aa51b1/","https://www.instagram.com/gui_angnes/"],
+   "knowsAbout":["SQL","Python","Power BI","Databricks","Análise de dados","Business Intelligence"]}
+  </script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <nav class="nav">
   <div class="container">
@@ -33,7 +44,7 @@
     <div>
       <span class="eyebrow">Analista de Dados</span>
       <h1>Transformo dados em <span class="hl">decisões</span> de negócio.</h1>
-      <p class="lead">Sou Guilherme Angnes. Extraio, organizo e analiso dados com SQL e Python, e construo painéis em Power BI que respondem às perguntas certas — para marketing, vendas, sucesso do cliente e financeiro.</p>
+      <p class="lead">Sou Guilherme Angnes. Extraio, organizo e analiso dados com SQL e Python, e construo painéis em Power BI e painéis web com Claude Code que respondem às perguntas certas — para marketing, produto, sucesso do cliente e financeiro.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#projetos"><i class="fa-solid fa-chart-line"></i> Ver projetos</a>
         <a class="btn btn-ghost" href="#contato"><i class="fa-solid fa-envelope"></i> Entrar em contato</a>
@@ -41,20 +52,22 @@
       </div>
     </div>
     <div class="photo">
-      <img src="images/img_prof.png" alt="Foto de Guilherme Angnes">
+      <img src="images/foto_perfil.jpg" srcset="images/foto_perfil_sm.jpg 360w, images/foto_perfil.jpg 720w" sizes="(max-width: 760px) 180px, 320px" width="320" height="320" alt="Foto de Guilherme Angnes, analista de dados" fetchpriority="high">
       <div class="badge"><i class="fa-solid fa-chart-pie"></i> Power BI · SQL · Python</div>
+      <div class="badge badge-2"><span class="dot" aria-hidden="true"></span> Aberto a oportunidades</div>
     </div>
   </div>
   <div class="container">
     <div class="stats" style="grid-column: 1 / -1">
       <div class="stat"><strong>7</strong><span>estudos de caso interativos</span></div>
-      <div class="stat"><strong>5</strong><span>ferramentas de BI no dia a dia</span></div>
+      <div class="stat"><strong>Power BI + Web</strong><span>painéis no BI e com Claude Code</span></div>
       <div class="stat"><strong>SQL + Python</strong><span>da extração à análise</span></div>
       <div class="stat"><strong>SaaS · Saúde</strong><span>setor de atuação</span></div>
     </div>
   </div>
 </header>
 
+<main id="conteudo">
 <!-- SOBRE -->
 <section class="block" id="sobre">
   <div class="container about">
@@ -132,7 +145,7 @@
 
     <div class="projects">
       <a class="project" href="projetos/painel-financeiro.html" data-tags="claudecode financeiro sql">
-        <div class="thumb"><img src="images/proj_painel_financeiro.jpg" alt="Painel financeiro escuro com funil de configuração fiscal" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/proj_painel_financeiro.jpg" alt="Painel financeiro escuro com funil de configuração fiscal" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">Financeiro · Fiscal</span><span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></span></div>
           <h3>Painel Financeiro — Configuração Fiscal</h3>
@@ -143,7 +156,7 @@
         </div>
       </a>
       <a class="project" href="projetos/analise-nfse.html" data-tags="powerbi produto sql">
-        <div class="thumb"><img src="images/proj_nfse.jpg" alt="Gráfico de notas fiscais compradas e emitidas por mês" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/proj_nfse.jpg" alt="Gráfico de notas fiscais compradas e emitidas por mês" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">Produto</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></span></div>
           <h3>Impacto da NFS-e no Portal Nacional</h3>
@@ -154,7 +167,7 @@
         </div>
       </a>
       <a class="project" href="projetos/analise-recebimentos.html" data-tags="powerbi financeiro sql">
-        <div class="thumb"><img src="images/proj_recebimentos.jpg" alt="Gráfico de valores recebidos pelas clínicas e pela fintech" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/proj_recebimentos.jpg" alt="Gráfico de valores recebidos pelas clínicas e pela fintech" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">Fintech</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></span></div>
           <h3>Recebimentos e Meios de Pagamento</h3>
@@ -165,7 +178,7 @@
         </div>
       </a>
       <a class="project" href="projetos/analise-cobrancas.html" data-tags="powerbi produto sql">
-        <div class="thumb"><img src="images/proj_cobrancas.jpg" alt="Gráfico de clínicas emitindo cobranças com linha da meta do OKR" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/proj_cobrancas.jpg" alt="Gráfico de clínicas emitindo cobranças com linha da meta do OKR" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">OKR · Produto</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span></span></div>
           <h3>OKR — Emissão de Cobranças</h3>
@@ -176,7 +189,7 @@
         </div>
       </a>
       <a class="project" href="projetos/analise-leads.html" data-tags="powerbi claudecode marketing sql">
-        <div class="thumb"><img src="images/analise_compartiva.jpg" alt="Painel em Power BI de análise comparativa de leads" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/analise_compartiva.jpg" alt="Painel em Power BI de análise comparativa de leads" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">Marketing</span><span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span> <span class="origin cc"><i class="fa-solid fa-terminal"></i> versão web</span></span></div>
           <h3>Análise Comparativa de Leads</h3>
@@ -187,7 +200,7 @@
         </div>
       </a>
       <a class="project" href="projetos/analise-retencao.html" data-tags="claudecode cs python sql">
-        <div class="thumb"><img src="images/proj_retencao.jpg" alt="Matriz de coortes de retenção de clientes" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/proj_retencao.jpg" alt="Matriz de coortes de retenção de clientes" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">Customer Success</span><span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></span></div>
           <h3>Retenção de Clientes por Coorte</h3>
@@ -198,7 +211,7 @@
         </div>
       </a>
       <a class="project" href="projetos/analise-receita.html" data-tags="claudecode financeiro sql">
-        <div class="thumb"><img src="images/proj_receita.jpg" alt="Gráfico de movimentações de receita recorrente" loading="lazy"></div>
+        <div class="thumb"><img decoding="async" src="images/proj_receita.jpg" alt="Gráfico de movimentações de receita recorrente" loading="lazy"></div>
         <div class="body">
           <div class="origin-row"><span class="eyebrow" style="margin:0">Financeiro</span><span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></span></div>
           <h3>Receita Recorrente Mensal (MRR)</h3>
@@ -254,6 +267,9 @@
   </div>
 </section>
 
+</main>
+
+<a class="to-top" href="#inicio" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></a>
 <footer class="site">© <span id="ano"></span> Guilherme Angnes · Analista de Dados</footer>
 
 <script>
@@ -269,6 +285,19 @@
       p.hidden = !!b.dataset.f && !p.dataset.tags.split(' ').includes(b.dataset.f);
     });
   }));
+  // destaca no menu a seção visível
+  const links = [...document.querySelectorAll('.nav ul a')];
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+  // botão voltar ao topo e entrada suave dos blocos
+  const topo = document.querySelector('.to-top');
+  addEventListener('scroll', () => topo.classList.toggle('show', scrollY > 700), { passive: true });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.skill, .project, .step, .stat').forEach((el) => { el.classList.add('reveal'); rv.observe(el); });
+  }
 </script>
 </body>
 </html>
