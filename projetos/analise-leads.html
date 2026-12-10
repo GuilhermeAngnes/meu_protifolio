@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Análise Comparativa de Leads | Guilherme Angnes</title>
   <meta name="description" content="Painel interativo de entrada de leads: comparações mês a mês, ano contra ano, dia a dia e funil de conversão por canal." />
@@ -13,13 +14,16 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="../index.html#projetos">Projetos</a></li>
       <li><a href="analise-retencao.html">Retenção</a></li>
       <li><a href="analise-receita.html">Receita</a></li>
       <li><a href="../index.html#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -35,7 +39,7 @@
       <div><b>Período</b>jan/2024 – nov/2026</div>
       <div><b>Público</b>Marketing e Comercial</div>
     </div>
-    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Os dados desta página são <strong>simulados</strong> e a empresa “Sorrir Tech” é fictícia. O painel original foi feito no <strong>Power BI</strong>; esta versão web foi recriada com <strong>Claude Code</strong>, sem expor informações reais.</span></p>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Os dados desta página são <strong>simulados</strong> para não expor informações reais. O painel original foi feito no <strong>Power BI</strong>; esta versão web foi recriada com <strong>Claude Code</strong>.</span></p>
   </div>
 </header>
 
@@ -169,6 +173,7 @@
 <script src="dados/leads.js"></script>
 <script>
 (function () {
+  const T = Painel.T;
   const { SERIES, SEQ, DIV, fmt, MESES, tableToggle, setKpi, segmented } = Painel;
   const D = window.LEADS;
   const ANOS = ['2024', '2025', '2026'];
@@ -197,7 +202,7 @@
   }
   const pct = (a, b) => (b ? (a / b - 1) * 100 : null);
   const divColor = (v) => (v >= 0 ? DIV.pos : DIV.neg);
-  const pctAxis = { ticks: { callback: (v) => v + '%' }, grid: { color: (c) => (c.tick.value === 0 ? '#999' : '#e7e7e7') } };
+  const pctAxis = { ticks: { callback: (v) => v + '%' }, grid: { color: (c) => (c.tick.value === 0 ? T.zero : T.grid) } };
 
   // --- gráficos ---------------------------------------------------------------
   const cAnos = new Chart(document.querySelector('#c-anos canvas'), {
@@ -231,7 +236,7 @@
 
   const cFunil = new Chart(document.querySelector('#c-funil canvas'), {
     type: 'bar',
-    data: { labels: D.etapas, datasets: [{ label: 'Volume', data: [], backgroundColor: [SEQ[12], SEQ[10], SEQ[8], SEQ[6], SEQ[3]] }] },
+    data: { labels: D.etapas, datasets: [{ label: 'Volume', data: [], backgroundColor: T.funil }] },
     options: {
       indexAxis: 'y',
       scales: { x: { beginAtZero: true, ticks: { callback: (v) => fmt.int(v) } }, y: { grid: { display: false } } },
@@ -252,7 +257,7 @@
     options: {
       scales: { y: { beginAtZero: true, ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } },
       plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt.pct(c.parsed.y)}` } } },
-      datasets: { bar: { categoryPercentage: .7, barPercentage: .9, borderColor: '#fff', borderWidth: { left: 1, right: 1 } } },
+      datasets: { bar: { categoryPercentage: .7, barPercentage: .9, borderColor: T.surface, borderWidth: { left: 1, right: 1 } } },
     },
   });
 
@@ -268,7 +273,7 @@
   const cDia = new Chart(document.querySelector('#c-dia canvas'), {
     type: 'line',
     data: { labels: [], datasets: [
-      { label: 'Leads no dia', data: [], borderColor: SERIES[0], backgroundColor: SERIES[0], pointRadius: 3, pointBackgroundColor: SERIES[0], pointBorderColor: '#fff', pointBorderWidth: 2 },
+      { label: 'Leads no dia', data: [], borderColor: SERIES[0], backgroundColor: SERIES[0], pointRadius: 3, pointBackgroundColor: SERIES[0], pointBorderColor: T.surface, pointBorderWidth: 2 },
       { label: 'Média móvel 7 dias', data: [], borderColor: SERIES[1], backgroundColor: SERIES[1], borderDash: [6, 4], fmt: (v) => fmt.int(v) },
     ] },
     options: {
@@ -313,7 +318,7 @@
       data: MESES.map((_, i) => { const r = m[`${a}-${String(i + 1).padStart(2, '0')}`]; return r ? r[0] : null; }),
       borderColor: COR_ANO[a], backgroundColor: COR_ANO[a],
       borderWidth: a === ano ? 3 : 2,
-      pointRadius: a === ano ? 3 : 0, pointBackgroundColor: COR_ANO[a], pointBorderColor: '#fff', pointBorderWidth: 2,
+      pointRadius: a === ano ? 3 : 0, pointBackgroundColor: COR_ANO[a], pointBorderColor: T.surface, pointBorderWidth: 2,
     }));
     cAnos.update();
 
@@ -359,5 +364,6 @@
   updateDia();
 })();
 </script>
+<script src="../assets/tema.js"></script>
 </body>
 </html>

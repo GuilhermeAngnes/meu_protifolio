@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIFA Registration Transfer Ban · Databricks | Guilherme Angnes</title>
+  <meta name="description" content="Pipeline de engenharia de dados no Databricks que acompanha os clubes punidos pela FIFA com proibição de registrar jogadores." />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+  <style>
+    .arch { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: stretch; margin: 8px 0 8px; }
+    .stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; position: relative; }
+    .stage.done { border-color: var(--accent-2); box-shadow: inset 0 3px 0 var(--accent-2); }
+    .stage.todo { border-style: dashed; }
+    .stage h4 { margin: 0 0 4px; font-size: .98rem; }
+    .stage .st { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .stage.done .st { color: var(--good); }
+    .stage.todo .st { color: var(--ink-3); }
+    .stage p { color: var(--ink-2); font-size: .86rem; margin: 6px 0 0; }
+    .stage code { font-size: .8em; word-break: break-all; color: var(--accent); }
+    .decisions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .cols { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .cols th, .cols td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .cols th { color: var(--ink-2); font-weight: 600; }
+    .cols code { color: var(--accent); }
+    @media (max-width: 900px) { .arch { grid-template-columns: 1fr; } .decisions { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <div class="right">
+    <ul>
+      <li><a href="../index.html#engenharia">Eng. de Dados</a></li>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#engenharia"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+    <span class="eyebrow">Engenharia de dados · Projeto pessoal</span>
+    <h1>FIFA Registration Transfer Ban</h1>
+    <p class="lead">A FIFA publica a lista de clubes proibidos de registrar novos jogadores (o <em>transfer ban</em>). Este pipeline no <strong>Databricks</strong> coleta essa lista periodicamente, guarda o histórico e registra quando cada clube deixa de estar punido, para responder perguntas como <strong>quantos clubes brasileiros estão punidos hoje e quanto tempo levam para se regularizar</strong>.</p>
+    <div class="meta">
+      <div><b>Onde foi criado</b><span class="origin db"><i class="fa-solid fa-layer-group"></i> Databricks</span></div>
+      <div><b>Stack</b>Python · PySpark · Delta Lake · SQL</div>
+      <div><b>Status</b>Em andamento (camada bronze pronta)</div>
+      <div><b>Código</b><a href="https://github.com/GuilhermeAngnes/DataEngineer" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GuilhermeAngnes/DataEngineer</a></div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Fonte pública: endpoint JSON <code>registrationBans</code> do portal de jurisprudência da FIFA. Projeto de estudo da minha transição para Engenharia de Dados.</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <h2>Arquitetura</h2>
+    <p class="prose">Arquitetura Medalhão no Unity Catalog, no catálogo <code>dev</code> e no schema <code>futebol</code>. As camadas seguintes estão planejadas e serão publicadas no mesmo repositório.</p>
+    <div class="arch">
+      <div class="stage done"><span class="st">✓ Pronto</span><h4>Fonte</h4><p>API JSON da FIFA com os clubes punidos (associação, clube, data, motivo).</p></div>
+      <div class="stage done"><span class="st">✓ Pronto</span><h4>Bronze</h4><p>Ingestão com <code>requests</code> e pandas, convertida para Spark e gravada em Delta com <code>MERGE</code> incremental.</p><p><code>bronze_fifa_registration_bans</code></p></div>
+      <div class="stage todo"><span class="st">Próximo</span><h4>Silver</h4><p>Tipagem das datas, padronização de nomes de clubes e associações, remoção de duplicidades.</p></div>
+      <div class="stage todo"><span class="st">Próximo</span><h4>Gold</h4><p>Clubes punidos por país, tempo médio até a regularização, reincidência.</p></div>
+      <div class="stage todo"><span class="st">Próximo</span><h4>Orquestração</h4><p>Job agendado no Databricks Workflows, com alerta em caso de falha.</p></div>
+    </div>
+
+    <h2>Decisões de engenharia</h2>
+    <div class="decisions">
+      <div class="insight"><h4>Chave sem ID na fonte</h4><p>A API não traz um identificador estável. A chave é um hash SHA-256 de todos os campos mais o número da ocorrência, o que também resolve linhas idênticas repetidas.</p></div>
+      <div class="insight"><h4>Histórico de regularização</h4><p>Quando um registro some da fonte, ele não é apagado: o <code>MERGE … WHEN NOT MATCHED BY SOURCE</code> marca <code>regularizado = true</code> e grava a data. Se o clube voltar à lista, a marcação é desfeita.</p></div>
+      <div class="insight"><h4>Trava de segurança</h4><p>Se a API responder vazia (instabilidade, mudança de formato), a carga é abortada. Sem isso, todos os clubes seriam marcados como regularizados de uma vez.</p></div>
+      <div class="insight"><h4>Carga idempotente</h4><p>Rodar a carga duas vezes no mesmo dia não duplica dados: o <code>MERGE</code> só insere chaves novas. Na primeira execução a tabela é criada; se o schema antigo não tiver a chave, ela é recriada.</p></div>
+    </div>
+
+    <h2>Tabela bronze</h2>
+    <div class="card" style="overflow-x:auto">
+      <table class="cols">
+        <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
+        <tbody>
+          <tr><td>campos da API</td><td>Todos os campos do JSON, normalizados com <code>json_normalize</code> e mantidos como texto (padrão da camada bronze)</td></tr>
+          <tr><td><code>hash_linha</code></td><td>SHA-256 da concatenação de todos os campos, em ordem alfabética</td></tr>
+          <tr><td><code>ocorrencia</code></td><td>Número da repetição de uma linha idêntica (<code>row_number</code>)</td></tr>
+          <tr><td><code>chave</code></td><td><code>hash_linha</code> + <code>ocorrencia</code>; usada no <code>MERGE</code></td></tr>
+          <tr><td><code>date_loadtime</code></td><td>Data da carga</td></tr>
+          <tr><td><code>regularizado</code></td><td><code>true</code> quando o registro deixou de existir na fonte</td></tr>
+          <tr><td><code>data_regularizacao</code></td><td>Data em que o registro saiu da fonte</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Código</h2>
+    <div class="prose">
+      <details class="sql" open>
+        <summary>Notebook <code>src/bronze/request_json</code> (trecho)</summary>
+<pre class="code">r = requests.get(URL, headers={<span class="s">"User-Agent"</span>: <span class="s">"Mozilla/5.0"</span>}, timeout=30)
+r.raise_for_status()
+data = r.json()
+
+<span class="c"># trava de segurança: fonte vazia marcaria tudo como regularizado</span>
+<span class="k">if not</span> data:
+    <span class="k">raise</span> ValueError(<span class="s">"Fonte retornou vazia; abortando a carga"</span>)
+
+df = spark.createDataFrame(pd.json_normalize(data).astype(str))
+
+<span class="c"># chave = hash de todos os campos + nº da ocorrência (trata linhas duplicadas)</span>
+cols = sorted(df.columns)
+df = df.withColumn(<span class="s">"hash_linha"</span>, F.sha2(F.concat_ws(<span class="s">"||"</span>, *[F.col(c) <span class="k">for</span> c <span class="k">in</span> cols]), 256))
+w = Window.partitionBy(<span class="s">"hash_linha"</span>).orderBy(<span class="s">"hash_linha"</span>)
+df = (df.withColumn(<span class="s">"ocorrencia"</span>, F.row_number().over(w))
+        .withColumn(<span class="s">"chave"</span>, F.concat_ws(<span class="s">"_"</span>, <span class="s">"hash_linha"</span>, <span class="s">"ocorrencia"</span>))
+        .withColumn(<span class="s">"regularizado"</span>, F.lit(False))
+        .withColumn(<span class="s">"data_regularizacao"</span>, F.lit(None).cast(<span class="s">"date"</span>)))</pre>
+<pre class="code"><span class="k">MERGE INTO</span> dev.futebol.bronze_fifa_registration_bans t
+<span class="k">USING</span> fonte s <span class="k">ON</span> t.chave = s.chave
+<span class="k">WHEN MATCHED AND</span> t.regularizado = <span class="k">true THEN</span>          <span class="c">-- voltou para a lista</span>
+    <span class="k">UPDATE SET</span> t.regularizado = <span class="k">false</span>, t.data_regularizacao = <span class="k">NULL</span>
+<span class="k">WHEN NOT MATCHED THEN INSERT</span> *                          <span class="c">-- nova punição</span>
+<span class="k">WHEN NOT MATCHED BY SOURCE AND</span> t.regularizado = <span class="k">false THEN</span>  <span class="c">-- saiu da lista</span>
+    <span class="k">UPDATE SET</span> t.regularizado = <span class="k">true</span>, t.data_regularizacao = current_date()</pre>
+      </details>
+      <p><a class="btn btn-ghost" href="https://github.com/GuilhermeAngnes/DataEngineer/tree/main/projetos/fifa_registration_transferban" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Ver código completo no GitHub</a></p>
+    </div>
+
+    <h2>Próximos passos</h2>
+    <div class="prose">
+      <p>1. <strong>Silver:</strong> tipar datas e padronizar nomes, com testes de qualidade.<br>
+      2. <strong>Gold:</strong> visão por país e por clube, com tempo até a regularização.<br>
+      3. <strong>Orquestração:</strong> job diário no Databricks Workflows.<br>
+      4. <strong>Painel:</strong> visualização dos clubes brasileiros punidos, alimentada pela camada gold.</p>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="../index.html#engenharia"><i class="fa-solid fa-arrow-left"></i> Transição para Engenharia de Dados</a>
+      <a class="btn btn-primary" href="../index.html#projetos">Outros projetos <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados em transição para Engenharia de Dados</footer>
+<script>
+  document.querySelector('.menu-btn').addEventListener('click', () => document.querySelector('.nav ul').classList.toggle('open'));
+</script>
+<script src="../assets/tema.js"></script>
+</body>
+</html>

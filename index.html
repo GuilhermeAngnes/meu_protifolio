@@ -2,9 +2,10 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}document.documentElement.dataset.theme=t||"dark"})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Guilherme Angnes | Analista de Dados</title>
-  <meta name="description" content="Portfólio de Guilherme Angnes, Analista de Dados: painéis em Power BI, SQL, Python e estudos de caso interativos." />
+  <meta name="description" content="Portfólio de Guilherme Angnes, Analista de Dados em transição para Engenharia de Dados: Databricks, SQL, Power BI e estudos de caso interativos." />
   <meta property="og:title" content="Guilherme Angnes | Analista de Dados" />
   <meta property="og:description" content="Painéis, SQL e Python para transformar dados em decisões. Veja os estudos de caso interativos." />
   <meta property="og:image" content="images/foto_perfil.jpg" />
@@ -17,8 +18,8 @@
   <link rel="stylesheet" href="assets/portfolio.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Guilherme Angnes","jobTitle":"Analista de Dados",
-   "image":"images/foto_perfil.jpg","sameAs":["https://www.linkedin.com/in/guilherme-angnes-170aa51b1/","https://www.instagram.com/gui_angnes/"],
-   "knowsAbout":["SQL","Python","Power BI","Databricks","Análise de dados","Business Intelligence"]}
+   "image":"images/foto_perfil.jpg","sameAs":["https://www.linkedin.com/in/guilhermeangnes/","https://github.com/GuilhermeAngnes","https://www.instagram.com/gui_angnes/"],
+   "knowsAbout":["SQL","Databricks","Engenharia de dados","Power BI","Python","Análise de dados"]}
   </script>
 </head>
 <body>
@@ -27,15 +28,18 @@
 <nav class="nav">
   <div class="container">
     <a class="brand" href="#inicio">Guilherme <span>Angnes</span></a>
-    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="right">
     <ul>
       <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#experiencia">Experiência</a></li>
+      <li><a href="#engenharia">Eng. de Dados</a></li>
       <li><a href="#projetos">Projetos</a></li>
-      <li><a href="#processo">Como trabalho</a></li>
       <li><a href="curriculo/">Currículo</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
+    <button class="theme-btn" type="button" aria-label="Alternar tema"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
   </div>
 </nav>
 
@@ -43,28 +47,28 @@
 <header class="hero" id="inicio">
   <div class="container">
     <div>
-      <span class="eyebrow">Analista de Dados</span>
+      <span class="eyebrow">Analista de Dados · em transição para Engenharia de Dados</span>
       <h1>Transformo dados em <span class="hl">decisões</span> de negócio.</h1>
-      <p class="lead">Sou Guilherme Angnes. Extraio, organizo e analiso dados com SQL e Python, e construo painéis em Power BI e painéis web com Claude Code que respondem às perguntas certas — para marketing, produto, sucesso do cliente e financeiro.</p>
+      <p class="lead">Sou Guilherme Angnes. Uso SQL e Databricks todos os dias para criar tabelas e datasets confiáveis, e construo painéis em Power BI e painéis web com Claude Code. Agora levo essa base, somada à minha experiência em infraestrutura, para a <strong>Engenharia de Dados</strong>.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#projetos"><i class="fa-solid fa-chart-line"></i> Ver projetos</a>
         <a class="btn btn-ghost" href="curriculo/"><i class="fa-solid fa-file-lines"></i> Currículo</a>
-        <a class="btn btn-ghost" href="#contato"><i class="fa-solid fa-envelope"></i> Entrar em contato</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/guilherme-angnes-170aa51b1/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/GuilhermeAngnes" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/guilhermeangnes/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
       </div>
     </div>
     <div class="photo">
       <img src="images/foto_perfil.jpg" srcset="images/foto_perfil_sm.jpg 360w, images/foto_perfil.jpg 720w" sizes="(max-width: 760px) 180px, 320px" width="320" height="320" alt="Foto de Guilherme Angnes, analista de dados" fetchpriority="high">
-      <div class="badge"><i class="fa-solid fa-chart-pie"></i> Power BI · SQL · Python</div>
+      <div class="badge"><i class="fa-solid fa-database"></i> SQL · Databricks · Power BI</div>
       <div class="badge badge-2"><span class="dot" aria-hidden="true"></span> Aberto a oportunidades</div>
     </div>
   </div>
   <div class="container">
     <div class="stats" style="grid-column: 1 / -1">
-      <div class="stat"><strong>7</strong><span>estudos de caso interativos</span></div>
-      <div class="stat"><strong>Power BI + Web</strong><span>painéis no BI e com Claude Code</span></div>
-      <div class="stat"><strong>SQL + Python</strong><span>da extração à análise</span></div>
-      <div class="stat"><strong>SaaS · Saúde</strong><span>setor de atuação</span></div>
+      <div class="stat"><strong>Desde 2018</strong><span>em tecnologia; em dados desde 2022</span></div>
+      <div class="stat"><strong>Databricks</strong><span>uso diário, arquitetura Medalhão</span></div>
+      <div class="stat"><strong>8</strong><span>projetos e estudos de caso</span></div>
+      <div class="stat"><strong>Infra + Dados</strong><span>Linux, PostgreSQL e redes na bagagem</span></div>
     </div>
   </div>
 </header>
@@ -76,52 +80,108 @@
     <div>
       <span class="eyebrow">Sobre mim</span>
       <h2>Dados úteis, explicados de forma simples.</h2>
-      <p class="muted">Sou formado em Análise e Desenvolvimento de Sistemas e atuo como Analista de Dados em uma empresa de software para o setor odontológico. No dia a dia extraio e trato dados de diferentes fontes, crio visões e indicadores e apoio as áreas de negócio na tomada de decisão estratégica.</p>
-      <p class="muted">Gosto de começar pela pergunta de negócio, não pela ferramenta: entender o que a pessoa precisa decidir, encontrar o dado confiável e entregar um painel ou análise que alguém realmente use.</p>
+      <p class="muted">Sou Analista de Dados Pleno em um SaaS de gestão para clínicas odontológicas. Hoje atuo na área de Produto: crio o painel executivo da diretoria, defino KPIs de adoção de funcionalidades e construo tabelas <em>gold</em> e datasets analíticos no Databricks, com o código versionado em Git.</p>
+      <p class="muted">Antes dos dados, trabalhei com suporte e infraestrutura em um software de gestão para provedores de internet. Essa base em Linux, redes e PostgreSQL é o que hoje me leva para a Engenharia de Dados.</p>
+      <p class="muted">Gosto de começar pela pergunta de negócio, não pela ferramenta: entender o que a pessoa precisa decidir, encontrar o dado confiável e entregar algo que alguém realmente use.</p>
     </div>
-    <ul class="timeline">
-      <li><b>Analista de Dados</b><span>Empresa de software odontológico · atual</span></li>
-      <li><b>Painéis e indicadores</b><span>Leads, funil comercial, retenção e receita</span></li>
-      <li><b>Análise e Desenvolvimento de Sistemas</b><span>Graduação</span></li>
-    </ul>
+    <div class="quick">
+      <div><i class="fa-solid fa-location-dot"></i> Santa Cruz do Sul – RS · remoto</div>
+      <div><i class="fa-solid fa-briefcase"></i> Analista de Dados Pleno · Produto</div>
+      <div><i class="fa-solid fa-route"></i> Em transição para Engenharia de Dados</div>
+      <div><i class="fa-solid fa-language"></i> Inglês básico (leitura técnica) · Alemão básico</div>
+      <a class="btn btn-ghost" href="curriculo/" style="margin-top:8px"><i class="fa-solid fa-file-lines"></i> Ver currículo completo</a>
+    </div>
   </div>
 </section>
 
-<!-- HABILIDADES -->
-<section class="block alt" id="habilidades">
+<!-- EXPERIÊNCIA -->
+<section class="block alt" id="experiencia">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Habilidades</span>
-      <h2>Ferramentas que uso para cada etapa</h2>
-      <p>Da extração no banco de dados até o painel final, passando por tratamento e análise.</p>
+      <span class="eyebrow">Experiência</span>
+      <h2>Do suporte e da infraestrutura aos dados</h2>
+      <p>Três setores e um caminho em comum: entender sistemas por dentro e transformar o que eles registram em informação útil.</p>
     </div>
-    <div class="skills">
-      <div class="skill">
-        <div class="ic"><i class="fa-solid fa-database"></i></div>
-        <h3>Linguagens e bancos</h3>
-        <ul><li>SQL (PostgreSQL, MySQL, SQL Server)</li><li>Python (pandas, scikit-learn)</li><li>Databricks</li><li>Shell Script</li></ul>
-      </div>
-      <div class="skill">
-        <div class="ic"><i class="fa-solid fa-chart-column"></i></div>
-        <h3>Visualização e BI</h3>
-        <ul><li>Power BI</li><li>Metabase</li><li>Amazon QuickSight</li><li>Apache Superset</li><li>Google Sheets</li></ul>
-      </div>
-      <div class="skill">
-        <div class="ic"><i class="fa-solid fa-gears"></i></div>
-        <h3>Ferramentas</h3>
-        <ul><li>Claude Code (painéis web e automação)</li><li>Git, GitHub e GitLab</li><li>Ambientes cloud (AWS)</li><li>Docker (básico)</li></ul>
-      </div>
-      <div class="skill">
-        <div class="ic"><i class="fa-solid fa-lightbulb"></i></div>
-        <h3>Conceitos</h3>
-        <ul><li>KPIs e métricas de negócio</li><li>Análise de coortes e funil</li><li>ETL (extração, transformação, carga)</li><li>Estatística e machine learning (conceitos)</li></ul>
-      </div>
-    </div>
+    <ol class="xp">
+      <li class="xp-item">
+        <div class="xp-when">jan/2023 – atual</div>
+        <div class="xp-card">
+          <div class="xp-head"><h3>Analista de Dados Pleno</h3><span class="xp-tag">SaaS odontológico · remoto</span></div>
+          <ul>
+            <li>Desde nov/2025 na área de Produto: painel executivo para a diretoria e a liderança de Produto</li>
+            <li>Definição de KPIs de adoção de funcionalidades e análises de retenção por coorte</li>
+            <li>Tabelas <em>gold</em> e datasets analíticos no Databricks com SQL, em arquitetura Medalhão, com código em Git</li>
+            <li>De jan/2023 a nov/2025: análises para todas as áreas, com painéis em Power BI, Metabase e Amazon QuickSight</li>
+          </ul>
+          <div class="tags"><span>Databricks</span><span>SQL</span><span>Power BI</span><span>Metabase</span><span>QuickSight</span><span>Git</span></div>
+        </div>
+      </li>
+      <li class="xp-item">
+        <div class="xp-when">fev/2022 – dez/2022</div>
+        <div class="xp-card">
+          <div class="xp-head"><h3>Analista de Dados Júnior</h3><span class="xp-tag">Análise de dados · telecomunicações</span></div>
+          <ul>
+            <li>Limpeza, modelagem e transformação de dados do setor de telecomunicações</li>
+            <li>Consultas SQL, dashboards e relatórios em Power BI</li>
+          </ul>
+          <div class="tags"><span>SQL</span><span>Power BI</span><span>Modelagem</span></div>
+        </div>
+      </li>
+      <li class="xp-item">
+        <div class="xp-when">ago/2018 – fev/2022</div>
+        <div class="xp-card">
+          <div class="xp-head"><h3>Analista de Infraestrutura · Suporte Técnico</h3><span class="xp-tag">Software de gestão para provedores de internet</span></div>
+          <ul>
+            <li><strong>Infraestrutura (ago/2021 – fev/2022):</strong> servidores Linux em produção; PostgreSQL com manutenção, replicação e monitoramento; Zabbix e Grafana</li>
+            <li>Serviços de rede (Mikrotik, pfSense, Radius, Active Directory) e análise de logs</li>
+            <li><strong>Suporte técnico (ago/2018 – ago/2021):</strong> suporte ao ERP usado por provedores de internet, diagnóstico de sistemas, redes e infraestrutura</li>
+          </ul>
+          <div class="tags"><span>Linux</span><span>PostgreSQL</span><span>Zabbix</span><span>Grafana</span><span>Redes</span><span>Shell Script</span></div>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
+<!-- ENGENHARIA DE DADOS -->
+<section class="block" id="engenharia">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Transição de carreira</span>
+      <h2>De Analista para Engenheiro de Dados</h2>
+      <p>Depois de anos consumindo e modelando dados, quero construir os pipelines que os entregam: ingestão, qualidade, orquestração e dados prontos para análise e IA.</p>
+    </div>
+    <div class="transition">
+      <div class="why">
+        <h3>Por que faz sentido</h3>
+        <p class="muted">Já trabalho no Databricks todos os dias, criando camadas <em>silver</em> e <em>gold</em> em arquitetura Medalhão e versionando o código em Git. Dos anos em infraestrutura trago Linux, redes, monitoramento e administração de PostgreSQL. A transição junta essas duas pontas.</p>
+        <ul class="road">
+          <li class="done"><i class="fa-solid fa-circle-check"></i><div><b>Já faço no dia a dia</b><span>SQL avançado, Databricks, Medalhão (silver/gold), modelagem, ETL/ELT, Git</span></div></li>
+          <li class="now"><i class="fa-solid fa-circle-half-stroke"></i><div><b>Em andamento</b><span>Python e PySpark, Delta Lake (MERGE), pipelines próprios no GitHub, Trilha Analytics Engineer e Fundamentos de Engenharia de Dados</span></div></li>
+          <li class="next"><i class="fa-regular fa-circle"></i><div><b>Próximos passos</b><span>dbt, Apache Spark e Iceberg, orquestração de jobs, Terraform e data warehouses na nuvem</span></div></li>
+        </ul>
+      </div>
+      <a class="de-project" href="projetos/fifa-transfer-ban.html">
+        <div class="de-top">
+          <span class="origin db"><i class="fa-solid fa-layer-group"></i> Databricks</span>
+          <span class="status"><span class="dot"></span> Em andamento</span>
+        </div>
+        <h3>FIFA Registration Transfer Ban</h3>
+        <p>Pipeline no Databricks que acompanha os clubes punidos pela FIFA com proibição de registrar jogadores. A camada bronze faz a ingestão da API pública com <code>MERGE</code> incremental e marca quando um clube é regularizado.</p>
+        <div class="flow" aria-label="Fluxo: API FIFA, bronze, silver, gold">
+          <span class="ok">API FIFA</span><i class="fa-solid fa-arrow-right"></i><span class="ok">Bronze</span><i class="fa-solid fa-arrow-right"></i><span>Silver</span><i class="fa-solid fa-arrow-right"></i><span>Gold</span>
+        </div>
+        <div class="tags"><span>Databricks</span><span>PySpark</span><span>Delta Lake</span><span>SQL</span><span>Python</span></div>
+        <span class="more">Ver projeto →</span>
+      </a>
+    </div>
+    <p class="small muted" style="margin-top:20px"><i class="fa-brands fa-github"></i> Código no repositório <a href="https://github.com/GuilhermeAngnes/DataEngineer" target="_blank" rel="noopener">GuilhermeAngnes/DataEngineer</a>, que também reúne o projeto planejado Brasileirão 2026 (ingestão de dados de futebol por API).</p>
+  </div>
+</section>
+
+
 <!-- PROJETOS -->
-<section class="block" id="projetos">
+<section class="block alt" id="projetos">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Projetos</span>
@@ -133,12 +193,14 @@
       <strong style="color:var(--ink)">Onde cada análise foi criada:</strong>
       <span><span class="origin pbi"><i class="fa-solid fa-chart-simple"></i> Power BI</span> painel original feito no Power BI (dados internos), refeito aqui com dados simulados</span>
       <span><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span> painel web (HTML + JavaScript) criado com Claude Code a partir das minhas consultas SQL</span>
+      <span><span class="origin db"><i class="fa-solid fa-layer-group"></i> Databricks</span> pipeline de engenharia de dados com código no GitHub</span>
     </div>
 
     <div class="filters" role="group" aria-label="Filtrar projetos">
       <button aria-pressed="true" data-f="">Todos</button>
       <button aria-pressed="false" data-f="powerbi">Criados no Power BI</button>
       <button aria-pressed="false" data-f="claudecode">Criados com Claude Code</button>
+      <button aria-pressed="false" data-f="databricks">Databricks</button>
       <button aria-pressed="false" data-f="financeiro">Financeiro</button>
       <button aria-pressed="false" data-f="produto">Produto</button>
       <button aria-pressed="false" data-f="marketing">Marketing</button>
@@ -146,6 +208,17 @@
     </div>
 
     <div class="projects">
+      <a class="project" href="projetos/fifa-transfer-ban.html" data-tags="databricks engenharia">
+        <div class="thumb thumb-de"><div class="flow big"><span class="ok">API FIFA</span><i class="fa-solid fa-arrow-right"></i><span class="ok">Bronze</span><i class="fa-solid fa-arrow-right"></i><span>Silver</span><i class="fa-solid fa-arrow-right"></i><span>Gold</span></div><code>MERGE INTO dev.futebol.bronze_fifa_registration_bans …</code></div>
+        <div class="body">
+          <div class="origin-row"><span class="eyebrow" style="margin:0">Engenharia de dados</span><span><span class="origin db"><i class="fa-solid fa-layer-group"></i> Databricks</span></span></div>
+          <h3>FIFA Registration Transfer Ban</h3>
+          <p>Pipeline no Databricks com ingestão incremental da API pública da FIFA sobre clubes proibidos de registrar jogadores, com histórico de regularização.</p>
+          <div class="kpis"><div><b>Bronze</b>pronta</div><div><b>MERGE</b>incremental</div></div>
+          <div class="tags"><span>Databricks</span><span>PySpark</span><span>Delta Lake</span><span>SQL</span></div>
+          <span class="more">Ver projeto →</span>
+        </div>
+      </a>
       <a class="project" href="projetos/painel-financeiro.html" data-tags="claudecode financeiro sql">
         <div class="thumb"><img decoding="async" src="images/proj_painel_financeiro.jpg" alt="Painel financeiro escuro com funil de configuração fiscal" loading="lazy"></div>
         <div class="body">
@@ -227,12 +300,45 @@
         <div class="body" style="justify-content:center;text-align:center;align-items:center">
           <div style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.3rem"><i class="fa-brands fa-python"></i></div>
           <h3>Dados e código abertos</h3>
-          <p>Os dados de todos os estudos de caso são simulados em Python (pandas e numpy), com sazonalidade, tendência e funil realistas. O código está no repositório.</p>
+          <p>Os dados dos estudos de caso de BI são simulados em Python (pandas e numpy), com sazonalidade, tendência e funil realistas. O código está no repositório.</p>
           <a class="btn btn-ghost" href="projetos/dados/gerar_dados.py"><i class="fa-solid fa-code"></i> Ver script</a>
         </div>
       </div>
     </div>
-    <p class="small muted" style="margin-top:20px"><i class="fa-solid fa-circle-info"></i> Para preservar a confidencialidade, os números e o nome da empresa são fictícios (“Sorrir Tech”). Os métodos, as medidas e a estrutura dos painéis são os mesmos que uso no trabalho.</p>
+    <p class="small muted" style="margin-top:20px"><i class="fa-solid fa-circle-info"></i> Para preservar a confidencialidade, os números são simulados e nenhuma empresa é identificada. Os métodos, as medidas e a estrutura dos painéis são os mesmos que uso no trabalho.</p>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section class="block" id="habilidades">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Habilidades</span>
+      <h2>Ferramentas que uso para cada etapa</h2>
+      <p>Da ingestão no Databricks até o painel final, passando por modelagem, tratamento e análise.</p>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-layer-group"></i></div>
+        <h3>Engenharia de dados</h3>
+        <ul><li>Databricks (uso diário)</li><li>Arquitetura Medalhão</li><li>Delta Lake e MERGE</li><li>ETL/ELT e modelagem</li><li>Python e PySpark (em evolução)</li></ul>
+      </div>
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-database"></i></div>
+        <h3>SQL e bancos</h3>
+        <ul><li>SQL avançado (CTEs, window functions, otimização)</li><li>PostgreSQL (replicação e monitoramento)</li><li>Modelagem relacional</li></ul>
+      </div>
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-chart-column"></i></div>
+        <h3>BI e analytics</h3>
+        <ul><li>Power BI e DAX</li><li>Metabase</li><li>Amazon QuickSight</li><li>Tableau</li><li>Métricas de produto e KPIs</li></ul>
+      </div>
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-server"></i></div>
+        <h3>Infra e ferramentas</h3>
+        <ul><li>Linux (Ubuntu, CentOS) e Shell Script</li><li>Zabbix, Grafana e redes</li><li>Git e GitHub</li><li>Claude e Claude Code (uso diário)</li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -258,11 +364,12 @@
     <div class="contact">
       <div>
         <h2>Vamos conversar?</h2>
-        <p>Estou aberto a oportunidades e projetos em análise de dados e BI. Me chame por e-mail ou LinkedIn.</p>
+        <p>Estou aberto a oportunidades em análise e engenharia de dados. Me chame por e-mail ou LinkedIn.</p>
       </div>
       <div class="links">
         <a href="mailto:guilhermeangnes13@gmail.com"><i class="fa-solid fa-envelope"></i> guilhermeangnes13@gmail.com</a>
-        <a href="https://www.linkedin.com/in/guilherme-angnes-170aa51b1/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        <a href="https://www.linkedin.com/in/guilhermeangnes/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        <a href="https://github.com/GuilhermeAngnes" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
         <a href="https://www.instagram.com/gui_angnes/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
       </div>
     </div>
@@ -298,8 +405,9 @@
   addEventListener('scroll', () => topo.classList.toggle('show', scrollY > 700), { passive: true });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.skill, .project, .step, .stat').forEach((el) => { el.classList.add('reveal'); rv.observe(el); });
+    document.querySelectorAll('.skill, .project, .step, .stat, .xp-card, .de-project').forEach((el) => { el.classList.add('reveal'); rv.observe(el); });
   }
 </script>
+<script src="assets/tema.js"></script>
 </body>
 </html>
