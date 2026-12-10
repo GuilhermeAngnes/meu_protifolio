@@ -1,371 +1,226 @@
-<!DOCTYPE HTML>
-<html lang="pt-BR" style="scroll-behavior: smooth;">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <title>Portfólio | Guilherme Angnes</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <style>
-        /* --- Estilos Gerais --- */
-        body {
-          margin: 0;
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-          background-color: #fff;
-          color: #444;
-        }
-        section {
-          padding: 60px 20px;
-          max-width: 1000px;
-          margin: auto;
-          border-bottom: 1px solid #eee;
-        }
-        section:last-of-type {
-          border-bottom: none;
-        }
-        h1, h2, h3 {
-          color: #333;
-        }
-        a {
-          text-decoration: none;
-          color: #0077b5;
-        }
-        /* --- Navegação Superior Fixa --- */
-        header#header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 10px 30px;
-          background-color: #ffffff;
-          position: sticky;
-          top: 0;
-          z-index: 1000;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        header#header .logo {
-          font-weight: bold;
-          font-size: 1.2em;
-          color: #333;
-        }
-        header#header .nav-icons {
-          display: flex;
-          gap: 25px;
-        }
-        header#header .nav-icons a {
-          color: #333;
-          font-size: 1.3em;
-          transition: color 0.3s;
-          position: relative;
-        }
-        header#header .nav-icons a:hover {
-          color: #0077b5;
-        }
-        /* --- Estilos do Tooltip (Posição Inferior) --- */
-        [data-tooltip]::after {
-          content: attr(data-tooltip);
-          position: absolute;
-          top: 130%;
-          left: 50%;
-          transform: translateX(-50%);
-          background-color: #333;
-          color: #fff;
-          padding: 5px 10px;
-          border-radius: 5px;
-          font-size: 0.8em;
-          font-weight: 500;
-          white-space: nowrap;
-          opacity: 0;
-          visibility: hidden;
-          transition: opacity 0.3s, visibility 0.3s;
-          z-index: 1001;
-        }
-        [data-tooltip]:hover::after {
-          opacity: 1;
-          visibility: visible;
-        }
-        /* --- Banner Principal --- */
-        #home {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 60px 20px;
-          flex-wrap: wrap;
-          gap: 20px;
-        }
-        #home .banner-text {
-          flex: 1 1 500px;
-        }
-        #home .banner-image {
-          flex: 0 0 250px;
-          text-align: center;
-        }
-        #home .banner-image img {
-          width: 100%;
-          max-width: 200px;
-          border-radius: 3%;
-          box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-        }
-        /* --- Seção de Habilidades --- */
-        .skills-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-          gap: 20px;
-          margin-top: 30px;
-        }
-        .skill-card {
-          background-color: #f9f9f9;
-          border-radius: 10px;
-          padding: 20px;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-          transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .skill-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .skill-card h3 {
-          margin-top: 0;
-          margin-bottom: 15px;
-          font-size: 1.1em;
-          border-bottom: 2px solid #0077b5;
-          padding-bottom: 5px;
-        }
-        .skill-card ul {
-          list-style-type: none;
-          padding-left: 0;
-        }
-        .skill-card ul li {
-          margin-bottom: 8px;
-          position: relative;
-          padding-left: 20px;
-        }
-        .skill-card ul li::before {
-          content: '✓';
-          color: #0077b5;
-          position: absolute;
-          left: 0;
-          font-weight: bold;
-        }
-        /* --- Seção de Projetos --- */
-        .projects-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 30px;
-          margin-top: 30px;
-        }
-        .project-card {
-          background-color: #fff;
-          border-radius: 10px;
-          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-          overflow: hidden;
-          transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .project-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-        .project-card .image-container {
-          width: 100%;
-          height: 200px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          background-color: #f8f9fa;
-          padding: 20px;
-          box-sizing: border-box;
-        }
-        .project-card img {
-          max-width: 280px;
-          max-height: 160px;
-          width: auto;
-          height: auto;
-          object-fit: contain;
-          border-radius: 5px;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        .project-card-content {
-          padding: 20px;
-        }
-        .project-card-content h3 {
-          margin-top: 0;
-          margin-bottom: 15px;
-          font-size: 1.1em;
-          line-height: 1.3;
-        }
-        .project-card-content p {
-          line-height: 1.5;
-          margin-bottom: 15px;
-          text-align: justify;
-        }
-        .project-tags {
-          margin-top: 15px;
-        }
-        .project-tags span {
-          display: inline-block;
-          background-color: #e0f3ff;
-          color: #0077b5;
-          padding: 4px 10px;
-          border-radius: 15px;
-          font-size: 0.8em;
-          margin: 2px;
-        }
-        /* --- Contato Flutuante --- */
-        .contact-footer {
-          position: fixed;
-          bottom: 20px;
-          right: 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 15px;
-          z-index: 1000;
-        }
-        .contact-footer a {
-          background-color: #fff;
-          color: #333;
-          font-size: 1.5em;
-          width: 50px;
-          height: 50px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          border-radius: 50%;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-          transition: color 0.3s, background-color 0.3s, transform 0.3s;
-          position: relative;
-        }
-        .contact-footer a:hover {
-          color: #fff;
-          background-color: #0077b5;
-          transform: scale(1.1);
-        }
-       
-        /* --- Responsividade para Telas Menores --- */
-        @media screen and (max-width: 768px) {
-          header#header {
-            flex-direction: column;
-            gap: 15px;
-            padding: 15px;
-          }
-          #home {
-            flex-direction: column;
-            text-align: center;
-          }
-          .banner-text {
-            order: 2;
-          }
-          .banner-image {
-            order: 1;
-          }
-          .project-card .image-container {
-            height: 180px;
-            padding: 15px;
-          }
-          .project-card img {
-            max-width: 220px;
-            max-height: 150px;
-          }
-        }
-        @media screen and (max-width: 480px) {
-          .project-card .image-container {
-            height: 160px;
-            padding: 10px;
-          }
-          .project-card img {
-            max-width: 200px;
-            max-height: 140px;
-          }
-        }
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guilherme Angnes | Analista de Dados</title>
+  <meta name="description" content="Portfólio de Guilherme Angnes, Analista de Dados: painéis em Power BI, SQL, Python e estudos de caso interativos." />
+  <meta property="og:title" content="Guilherme Angnes | Analista de Dados" />
+  <meta property="og:description" content="Painéis, SQL e Python para transformar dados em decisões. Veja os estudos de caso interativos." />
+  <meta property="og:image" content="images/proj_leads.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/portfolio.css">
 </head>
 <body>
-<header id="header">
-    <a href="#home" class="logo">Guilherme Angnes - Analista de Dados</a>
-    <div class="nav-icons">
-        <a href="#sobre" data-tooltip="Sobre Mim"><i class="fa-solid fa-user-tie"></i></a>
-        <a href="#habilidades" data-tooltip="Habilidades"><i class="fa-solid fa-code"></i></a>
-        <a href="#projetos" data-tooltip="Projetos"><i class="fa-solid fa-folder-open"></i></a>
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="#inicio">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#processo">Como trabalho</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="container">
+    <div>
+      <span class="eyebrow">Analista de Dados</span>
+      <h1>Transformo dados em <span class="hl">decisões</span> de negócio.</h1>
+      <p class="lead">Sou Guilherme Angnes. Extraio, organizo e analiso dados com SQL e Python, e construo painéis em Power BI que respondem às perguntas certas — para marketing, vendas, sucesso do cliente e financeiro.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projetos"><i class="fa-solid fa-chart-line"></i> Ver projetos</a>
+        <a class="btn btn-ghost" href="#contato"><i class="fa-solid fa-envelope"></i> Entrar em contato</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/guilherme-angnes-170aa51b1/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+      </div>
     </div>
+    <div class="photo">
+      <img src="images/img_prof.png" alt="Foto de Guilherme Angnes">
+      <div class="badge"><i class="fa-solid fa-chart-pie"></i> Power BI · SQL · Python</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="stats" style="grid-column: 1 / -1">
+      <div class="stat"><strong>3</strong><span>estudos de caso interativos</span></div>
+      <div class="stat"><strong>5</strong><span>ferramentas de BI no dia a dia</span></div>
+      <div class="stat"><strong>SQL + Python</strong><span>da extração à análise</span></div>
+      <div class="stat"><strong>SaaS · Saúde</strong><span>setor de atuação</span></div>
+    </div>
+  </div>
 </header>
-<section id="home">
-    <div class="banner-text">
-        <h1>Olá, bem-vindo ao meu portfólio de Análise de Dados</h1>
-        <p>Aqui você encontrará minhas experiências profissionais, habilidades, projetos e como entrar em contato comigo.</p>
+
+<!-- SOBRE -->
+<section class="block" id="sobre">
+  <div class="container about">
+    <div>
+      <span class="eyebrow">Sobre mim</span>
+      <h2>Dados úteis, explicados de forma simples.</h2>
+      <p class="muted">Sou formado em Análise e Desenvolvimento de Sistemas e atuo como Analista de Dados em uma empresa de software para o setor odontológico. No dia a dia extraio e trato dados de diferentes fontes, crio visões e indicadores e apoio as áreas de negócio na tomada de decisão estratégica.</p>
+      <p class="muted">Gosto de começar pela pergunta de negócio, não pela ferramenta: entender o que a pessoa precisa decidir, encontrar o dado confiável e entregar um painel ou análise que alguém realmente use.</p>
     </div>
-    <div class="banner-image">
-        <img src="images/img_prof.png" alt="Foto do Guilherme Angnes">
-    </div>
+    <ul class="timeline">
+      <li><b>Analista de Dados</b><span>Empresa de software odontológico · atual</span></li>
+      <li><b>Painéis e indicadores</b><span>Leads, funil comercial, retenção e receita</span></li>
+      <li><b>Análise e Desenvolvimento de Sistemas</b><span>Graduação</span></li>
+    </ul>
+  </div>
 </section>
-<section id="sobre">
-    <h2>Sobre Mim</h2>
-    <p>Meu nome é Guilherme Jacó Angnes, sou formado em Análise e Desenvolvimento de Sistemas e atuo como Analista de Dados.</p>
-    <p>Atualmente trabalho em uma empresa de software odontológico, realizando extração, manipulação e criação de visões de dados para apoiar a tomada de decisão estratégica.</p>
-</section>
-<section id="habilidades">
-    <h2>Habilidades</h2>
-    <div class="skills-grid">
-        <div class="skill-card">
-            <h3>Linguagens e Bancos de Dados</h3>
-            <ul>
-                <li>SQL (PostgreSQL, MySQL, SQL Server)</li>
-                <li>Python (Pandas, Scikit-learn)</li>
-                <li>Shell Script</li>
-                <li>Databricks</li>
-            </ul>
-        </div>
-        <div class="skill-card">
-            <h3>Visualização e BI</h3>
-            <ul>
-                <li>Power BI</li>
-                <li>Metabase</li>
-                <li>QuickSight</li>
-                <li>Google Sheets</li>
-                <li>Apache Superset</li>
-            </ul>
-        </div>
-        <div class="skill-card">
-            <h3>Ferramentas e Tecnologias</h3>
-            <ul>
-                <li>Git & GitHub / GitLab</li>
-                <li>Ambientes Cloud (AWS)</li>
-                <li>Docker (Básico)</li>
-            </ul>
-        </div>
-        <div class="skill-card">
-            <h3>Conceitos e Métricas</h3>
-            <ul>
-                <li>Análise Estatística</li>
-                <li>Métricas de Negócio (KPIs)</li>
-                <li>Machine Learning (Conceitos)</li>
-                <li>ETL (Extração, Transformação, Carga)</li>
-            </ul>
-        </div>
+
+<!-- HABILIDADES -->
+<section class="block alt" id="habilidades">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Habilidades</span>
+      <h2>Ferramentas que uso para cada etapa</h2>
+      <p>Da extração no banco de dados até o painel final, passando por tratamento e análise.</p>
     </div>
+    <div class="skills">
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-database"></i></div>
+        <h3>Linguagens e bancos</h3>
+        <ul><li>SQL (PostgreSQL, MySQL, SQL Server)</li><li>Python (pandas, scikit-learn)</li><li>Databricks</li><li>Shell Script</li></ul>
+      </div>
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-chart-column"></i></div>
+        <h3>Visualização e BI</h3>
+        <ul><li>Power BI</li><li>Metabase</li><li>Amazon QuickSight</li><li>Apache Superset</li><li>Google Sheets</li></ul>
+      </div>
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-gears"></i></div>
+        <h3>Ferramentas</h3>
+        <ul><li>Git, GitHub e GitLab</li><li>Ambientes cloud (AWS)</li><li>Docker (básico)</li></ul>
+      </div>
+      <div class="skill">
+        <div class="ic"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3>Conceitos</h3>
+        <ul><li>KPIs e métricas de negócio</li><li>Análise de coortes e funil</li><li>ETL (extração, transformação, carga)</li><li>Estatística e machine learning (conceitos)</li></ul>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- PROJETOS -->
-<section id="projetos">
-    <h2>Projetos</h2>
-    <div class="projects-grid">
-        <div class="project-card">
-            <div class="image-container">
-                <img src="images/analise_compartiva.jpg" alt="Imagem do projeto de dashboard de vendas">
-            </div>
-            <div class="project-card-content">
-                <h3>Análise Comparativa de Leads</h3>
-                <p>Criação de um dashboard interativo no Power BI para realizar uma análise comparativa de entrada de Leads para identificar tendências e otimizar estratégias de marketing.</p>
-                <div class="project-tags">
-                    <span>SQL</span>
-                    <span>Power BI</span>
-                    <span>ETL</span>
-          <span>Databricks</span>
-                </div>
-            </div>
-        </div>
+<section class="block" id="projetos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Projetos</span>
+      <h2>Estudos de caso</h2>
+      <p>Cada projeto parte de uma pergunta de negócio e termina em recomendações. Os painéis são interativos: filtre, passe o mouse e veja a tabela de dados.</p>
     </div>
+
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      <button aria-pressed="true" data-f="">Todos</button>
+      <button aria-pressed="false" data-f="marketing">Marketing</button>
+      <button aria-pressed="false" data-f="cs">Customer Success</button>
+      <button aria-pressed="false" data-f="financeiro">Financeiro</button>
+      <button aria-pressed="false" data-f="powerbi">Power BI</button>
+      <button aria-pressed="false" data-f="python">Python</button>
+    </div>
+
+    <div class="projects">
+      <a class="project" href="projetos/analise-leads.html" data-tags="marketing powerbi sql">
+        <div class="thumb"><img src="images/analise_compartiva.jpg" alt="Painel em Power BI de análise comparativa de leads" loading="lazy"></div>
+        <div class="body">
+          <span class="eyebrow" style="margin:0">Marketing</span>
+          <h3>Análise Comparativa de Leads</h3>
+          <p>Painel que compara a entrada de leads mês a mês, com o mesmo mês do ano anterior e dia a dia, além do funil de conversão por canal.</p>
+          <div class="kpis"><div><b>+21%</b>leads no ano</div><div><b>5 canais</b>comparados</div><div><b>5 etapas</b>de funil</div></div>
+          <div class="tags"><span>Power BI</span><span>SQL</span><span>Databricks</span><span>ETL</span></div>
+          <span class="more">Ver painel interativo →</span>
+        </div>
+      </a>
+
+      <a class="project" href="projetos/analise-retencao.html" data-tags="cs python sql powerbi">
+        <div class="thumb"><img src="images/proj_retencao.jpg" alt="Matriz de coortes de retenção de clientes" loading="lazy"></div>
+        <div class="body">
+          <span class="eyebrow" style="margin:0">Customer Success</span>
+          <h3>Retenção de Clientes por Coorte</h3>
+          <p>Mede o efeito de um novo onboarding nos cancelamentos, acompanhando cada grupo de clientes desde o mês de entrada.</p>
+          <div class="kpis"><div><b>+16 p.p.</b>retenção no 3º mês</div><div><b>23</b>coortes</div></div>
+          <div class="tags"><span>SQL</span><span>Python</span><span>Power BI</span></div>
+          <span class="more">Ver estudo de caso →</span>
+        </div>
+      </a>
+
+      <a class="project" href="projetos/analise-receita.html" data-tags="financeiro sql powerbi">
+        <div class="thumb"><img src="images/proj_receita.jpg" alt="Gráfico de movimentações de receita recorrente" loading="lazy"></div>
+        <div class="body">
+          <span class="eyebrow" style="margin:0">Financeiro</span>
+          <h3>Receita Recorrente Mensal (MRR)</h3>
+          <p>Separa o MRR em novos clientes, upgrades, downgrades e cancelamentos para mostrar de onde vem o crescimento.</p>
+          <div class="kpis"><div><b>+41%</b>MRR em 12 meses</div><div><b>+19%</b>ticket médio</div></div>
+          <div class="tags"><span>SQL</span><span>Databricks</span><span>Power BI</span></div>
+          <span class="more">Ver estudo de caso →</span>
+        </div>
+      </a>
+
+      <div class="project" data-tags="python" style="justify-content:center;background:var(--plane);border-style:dashed">
+        <div class="body" style="justify-content:center;text-align:center;align-items:center">
+          <div class="ic" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:1.3rem"><i class="fa-brands fa-python"></i></div>
+          <h3>Dados e código abertos</h3>
+          <p>Os dados dos estudos de caso são simulados em Python (pandas e numpy), com sazonalidade, tendência e funil realistas. O código está no repositório.</p>
+          <a class="btn btn-ghost" href="projetos/dados/gerar_dados.py"><i class="fa-solid fa-code"></i> Ver script</a>
+        </div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:20px"><i class="fa-solid fa-circle-info"></i> Para preservar a confidencialidade, os números e a empresa dos estudos de caso são fictícios. Os métodos e a estrutura dos painéis são os mesmos que uso no trabalho.</p>
+  </div>
 </section>
-<div class="contact-footer">
-    <a href="mailto:guilhermeangnes13@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-    <a href="https://www.linkedin.com/in/guilherme-angnes-170aa51b1/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-    <a href="https://www.instagram.com/gui_angnes/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-</div>
+
+<!-- PROCESSO -->
+<section class="block alt" id="processo">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Como trabalho</span>
+      <h2>Da pergunta à decisão</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Entender</h3><p>Converso com a área para definir a pergunta de negócio e o indicador que responde a ela.</p></div>
+      <div class="step"><h3>Extrair e tratar</h3><p>Busco os dados com SQL (Databricks, PostgreSQL, SQL Server), trato e valido em Python.</p></div>
+      <div class="step"><h3>Analisar</h3><p>Comparo períodos, segmentos e coortes; separo o que é tendência do que é sazonalidade.</p></div>
+      <div class="step"><h3>Comunicar</h3><p>Entrego painéis em Power BI e um resumo com achados e recomendações claras.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="block" id="contato">
+  <div class="container">
+    <div class="contact">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p>Estou aberto a oportunidades e projetos em análise de dados e BI. Me chame por e-mail ou LinkedIn.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:guilhermeangnes13@gmail.com"><i class="fa-solid fa-envelope"></i> guilhermeangnes13@gmail.com</a>
+        <a href="https://www.linkedin.com/in/guilherme-angnes-170aa51b1/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        <a href="https://www.instagram.com/gui_angnes/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">© <span id="ano"></span> Guilherme Angnes · Analista de Dados</footer>
+
+<script>
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  // menu mobile
+  document.querySelector('.menu-btn').addEventListener('click', () => document.querySelector('.nav ul').classList.toggle('open'));
+  document.querySelectorAll('.nav ul a').forEach((a) => a.addEventListener('click', () => document.querySelector('.nav ul').classList.remove('open')));
+  // filtro de projetos
+  const botoes = document.querySelectorAll('.filters button');
+  botoes.forEach((b) => b.addEventListener('click', () => {
+    botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('.projects .project').forEach((p) => {
+      p.hidden = !!b.dataset.f && !p.dataset.tags.split(' ').includes(b.dataset.f);
+    });
+  }));
+</script>
 </body>
 </html>

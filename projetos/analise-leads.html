@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Análise Comparativa de Leads | Guilherme Angnes</title>
+  <meta name="description" content="Painel interativo de entrada de leads: comparações mês a mês, ano contra ano, dia a dia e funil de conversão por canal." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+  <link rel="stylesheet" href="assets/painel.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../index.html">Guilherme <span>Angnes</span></a>
+    <button class="menu-btn" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <ul>
+      <li><a href="../index.html#projetos">Projetos</a></li>
+      <li><a href="analise-retencao.html">Retenção</a></li>
+      <li><a href="analise-receita.html">Receita</a></li>
+      <li><a href="../index.html#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Voltar aos projetos</a>
+    <span class="eyebrow">Marketing · Estudo de caso</span>
+    <h1>Análise Comparativa de Leads</h1>
+    <p class="lead">O time de marketing precisava saber, sem abrir planilhas, se a entrada de leads estava acima ou abaixo do esperado — comparando o mês com o mês anterior, com o mesmo mês do ano passado e o dia com o dia anterior — e quais canais realmente viram clientes.</p>
+    <div class="meta">
+      <div><b>Ferramentas</b>SQL · Databricks · Power BI</div>
+      <div><b>Período</b>jan/2024 – nov/2026</div>
+      <div><b>Público</b>Marketing e Comercial</div>
+    </div>
+    <p class="notice"><i class="fa-solid fa-circle-info" style="margin-top:3px"></i><span>Os dados desta página são <strong>simulados</strong> e a empresa “Sorrir Tech” é fictícia. A estrutura reproduz o painel original feito em Power BI, sem expor informações reais.</span></p>
+  </div>
+</header>
+
+<main class="case">
+  <div class="container">
+    <div class="toolbar" role="group" aria-label="Filtros">
+      <label>Canal
+        <select id="f-canal"><option value="">Todos os canais</option></select>
+      </label>
+      <label>Ano
+        <span class="seg" id="f-ano">
+          <button data-value="2026" aria-pressed="true">2026</button>
+          <button data-value="2025" aria-pressed="false">2025</button>
+        </span>
+      </label>
+      <span class="small muted">Comparações sempre no mesmo período (jan–nov) do ano anterior.</span>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi" id="k-leads"><div class="label">Leads (jan–nov)</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-clientes"><div class="label">Novos clientes</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-conv"><div class="label">Conversão lead → cliente</div><div class="value">—</div><div class="delta"></div></div>
+      <div class="kpi" id="k-demo"><div class="label">Demonstrações realizadas</div><div class="value">—</div><div class="delta"></div></div>
+    </div>
+
+    <div class="card" id="c-anos">
+      <div class="card-head">
+        <div><h3>Leads por mês, por ano</h3><p>Mês × mesmo mês dos anos anteriores</p></div>
+        <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+      </div>
+      <div class="chart-box"><canvas aria-label="Gráfico de linhas: leads por mês em 2024, 2025 e 2026"></canvas></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="c-mom">
+        <div class="card-head">
+          <div><h3>Variação contra o mês anterior</h3><p>Mês × mês do mesmo ano, em %</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras: variação percentual mês contra mês"></canvas></div>
+      </div>
+      <div class="card" id="c-yoy">
+        <div class="card-head">
+          <div><h3>Variação contra o mesmo mês do ano anterior</h3><p>Em %, ano selecionado</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras: variação percentual ano contra ano por mês"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" id="c-dia">
+      <div class="card-head">
+        <div><h3>Leads por dia</h3><p>Dia × dia anterior, com média móvel de 7 dias · todos os canais</p></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="f-mes" aria-label="Mês" style="font:inherit;font-size:.82rem;padding:4px 8px;border-radius:6px;border:1px solid var(--line)"></select>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+      </div>
+      <div class="chart-box short"><canvas aria-label="Linha: leads diários e média móvel"></canvas></div>
+      <p class="caveat">Quedas recorrentes são fins de semana. A média móvel remove esse efeito e mostra a tendência.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="c-funil">
+        <div class="card-head">
+          <div><h3>Funil de conversão</h3><p>Volume por etapa no ano selecionado</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras horizontais: funil de conversão"></canvas></div>
+      </div>
+      <div class="card" id="c-canais">
+        <div class="card-head">
+          <div><h3>Participação por canal</h3><p>% dos leads × % dos clientes gerados</p></div>
+          <button class="tbl-btn" aria-pressed="false">Ver tabela</button>
+        </div>
+        <div class="chart-box"><canvas aria-label="Barras agrupadas: participação de cada canal em leads e em clientes"></canvas></div>
+      </div>
+    </div>
+
+    <h2>Principais achados</h2>
+    <div class="insights">
+      <div class="insight"><h4>Crescimento de ~21% em 2026</h4><p>De jan a nov, os leads passaram de 20,5 mil para 24,9 mil. O canal orgânico explica boa parte da alta (+32%), reflexo do investimento em conteúdo e SEO.</p></div>
+      <div class="insight"><h4>Volume não é resultado</h4><p>Meta Ads traz 1 em cada 4 leads, mas converte só 1,4% em clientes. Indicação gera menos de 10% dos leads, mas cerca de 1 em cada 3 clientes — o melhor retorno por lead.</p></div>
+      <div class="insight"><h4>Sazonalidade previsível</h4><p>Janeiro a março concentram a demanda e dezembro cai cerca de 30%. Comparar com o mesmo mês do ano anterior evita alarmes falsos nesses períodos.</p></div>
+    </div>
+
+    <h2>Recomendações</h2>
+    <div class="prose">
+      <p>1. <strong>Redistribuir verba de Meta Ads</strong> para um programa estruturado de indicação (benefício para o cliente que indica).<br>
+      2. <strong>Usar a variação contra o mesmo mês do ano anterior como alerta principal</strong>; a variação contra o mês anterior fica como apoio, pois é distorcida pela sazonalidade.<br>
+      3. <strong>Planejar campanhas antes do pico</strong> de jan–mar, quando o custo por lead tende a subir.</p>
+    </div>
+
+    <h2>Como foi construído</h2>
+    <div class="prose">
+      <p>Os leads vêm do CRM e das plataformas de mídia, consolidados em uma tabela no <strong>Databricks</strong>. As comparações são calculadas em SQL com funções de janela e publicadas no <strong>Power BI</strong>, onde o usuário escolhe o período. Esta página refaz o painel na web, com os mesmos cálculos.</p>
+      <details class="sql" open>
+        <summary>Consulta SQL: variações mês × mês e ano × ano</summary>
+<pre class="code"><span class="k">WITH</span> leads_mes <span class="k">AS</span> (
+  <span class="k">SELECT</span> date_trunc(<span class="s">'month'</span>, criado_em) <span class="k">AS</span> mes,
+         canal,
+         <span class="k">COUNT</span>(*)                        <span class="k">AS</span> leads
+  <span class="k">FROM</span>   crm.leads
+  <span class="k">WHERE</span>  criado_em &gt;= <span class="s">'2024-01-01'</span>
+  <span class="k">GROUP BY</span> 1, 2
+)
+<span class="k">SELECT</span> mes,
+       canal,
+       leads,
+       <span class="c">-- mês contra mês anterior</span>
+       leads / <span class="k">NULLIF</span>(<span class="k">LAG</span>(leads, 1)  <span class="k">OVER</span> w, 0) - 1 <span class="k">AS</span> var_mom,
+       <span class="c">-- mês contra o mesmo mês do ano anterior</span>
+       leads / <span class="k">NULLIF</span>(<span class="k">LAG</span>(leads, 12) <span class="k">OVER</span> w, 0) - 1 <span class="k">AS</span> var_yoy
+<span class="k">FROM</span>   leads_mes
+<span class="k">WINDOW</span> w <span class="k">AS</span> (<span class="k">PARTITION BY</span> canal <span class="k">ORDER BY</span> mes);</pre>
+      </details>
+      <p class="small">Dados gerados por <a href="dados/gerar_dados.py">dados/gerar_dados.py</a> (Python · pandas · numpy).</p>
+    </div>
+
+    <div class="next">
+      <a class="btn btn-ghost" href="../index.html#projetos"><i class="fa-solid fa-arrow-left"></i> Todos os projetos</a>
+      <a class="btn btn-primary" href="analise-retencao.html">Próximo: Retenção de clientes <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Guilherme Angnes · Analista de Dados</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/painel.js"></script>
+<script src="dados/leads.js"></script>
+<script>
+(function () {
+  const { SERIES, SEQ, DIV, fmt, MESES, tableToggle, setKpi, segmented } = Painel;
+  const D = window.LEADS;
+  const ANOS = ['2024', '2025', '2026'];
+  const COR_ANO = { '2026': SERIES[0], '2025': SERIES[1], '2024': SERIES[2] }; // cor segue o ano, nunca a posição
+  const state = { canal: '', ano: '2026' };
+
+  const sel = document.getElementById('f-canal');
+  D.canais.forEach((c) => sel.add(new Option(c, c)));
+  sel.addEventListener('change', () => { state.canal = sel.value; update(); });
+  segmented(document.getElementById('f-ano'), (v) => { state.ano = v; update(); });
+
+  // --- agregações -----------------------------------------------------------
+  function mensal() { // { 'YYYY-MM': [lead, mql, demo, prop, cliente] }
+    const out = {};
+    D.funil.forEach((f) => {
+      if (state.canal && f.canal !== state.canal) return;
+      const a = out[f.mes] || (out[f.mes] = [0, 0, 0, 0, 0]);
+      f.etapas.forEach((v, i) => (a[i] += v));
+    });
+    return out;
+  }
+  function somaPeriodo(m, ano, ate = 11) {
+    const s = [0, 0, 0, 0, 0];
+    for (let i = 1; i <= ate; i++) { const k = `${ano}-${String(i).padStart(2, '0')}`; if (m[k]) m[k].forEach((v, j) => (s[j] += v)); }
+    return s;
+  }
+  const pct = (a, b) => (b ? (a / b - 1) * 100 : null);
+  const divColor = (v) => (v >= 0 ? DIV.pos : DIV.neg);
+  const pctAxis = { ticks: { callback: (v) => v + '%' }, grid: { color: (c) => (c.tick.value === 0 ? '#999' : '#e7e7e7') } };
+
+  // --- gráficos ---------------------------------------------------------------
+  const cAnos = new Chart(document.querySelector('#c-anos canvas'), {
+    type: 'line',
+    data: { labels: MESES, datasets: [] },
+    options: {
+      scales: { y: { beginAtZero: true, ticks: { callback: (v) => fmt.int(v) } }, x: { grid: { display: false } } },
+      plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt.int(c.parsed.y)} leads` } } },
+    },
+  });
+
+  const cMom = new Chart(document.querySelector('#c-mom canvas'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label: 'Variação vs mês anterior', data: [], fmt: fmt.signedPct }] },
+    options: {
+      scales: { y: pctAxis, x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.signedPct(c.parsed.y)} (${fmt.int(c.dataset.leads[c.dataIndex])} leads)` } } },
+      datasets: { bar: { borderSkipped: false, categoryPercentage: .8, barPercentage: .9 } },
+    },
+  });
+
+  const cYoy = new Chart(document.querySelector('#c-yoy canvas'), {
+    type: 'bar',
+    data: { labels: [], datasets: [{ label: 'Variação vs mesmo mês do ano anterior', data: [], fmt: fmt.signedPct }] },
+    options: {
+      scales: { y: pctAxis, x: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` ${fmt.signedPct(c.parsed.y)}  ·  ${fmt.int(c.dataset.atual[c.dataIndex])} vs ${fmt.int(c.dataset.anterior[c.dataIndex])}` } } },
+      datasets: { bar: { borderSkipped: false, categoryPercentage: .8, barPercentage: .9 } },
+    },
+  });
+
+  const cFunil = new Chart(document.querySelector('#c-funil canvas'), {
+    type: 'bar',
+    data: { labels: D.etapas, datasets: [{ label: 'Volume', data: [], backgroundColor: [SEQ[12], SEQ[10], SEQ[8], SEQ[6], SEQ[3]] }] },
+    options: {
+      indexAxis: 'y',
+      scales: { x: { beginAtZero: true, ticks: { callback: (v) => fmt.int(v) } }, y: { grid: { display: false } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => {
+        const d = c.dataset.data; const i = c.dataIndex;
+        return ` ${fmt.int(d[i])}` + (i ? `  ·  ${fmt.pct(100 * d[i] / d[i - 1])} da etapa anterior` : '');
+      } } } },
+      datasets: { bar: { categoryPercentage: .85, barPercentage: .9 } },
+    },
+  });
+
+  const cCanais = new Chart(document.querySelector('#c-canais canvas'), {
+    type: 'bar',
+    data: { labels: D.canais, datasets: [
+      { label: '% dos leads', data: [], backgroundColor: SERIES[0], fmt: fmt.pct },
+      { label: '% dos clientes', data: [], backgroundColor: SERIES[1], fmt: fmt.pct },
+    ] },
+    options: {
+      scales: { y: { beginAtZero: true, ticks: { callback: (v) => v + '%' } }, x: { grid: { display: false } } },
+      plugins: { tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt.pct(c.parsed.y)}` } } },
+      datasets: { bar: { categoryPercentage: .7, barPercentage: .9, borderColor: '#fff', borderWidth: { left: 1, right: 1 } } },
+    },
+  });
+
+  // --- leads diários ----------------------------------------------------------
+  const dias = (() => {
+    const start = new Date(D.diario.inicio + 'T00:00:00');
+    return D.diario.valores.map((v, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return { d, v }; });
+  })();
+  const mm7 = dias.map((_, i) => (i < 6 ? null : dias.slice(i - 6, i + 1).reduce((s, x) => s + x.v, 0) / 7));
+  const ym = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  const fMes = document.getElementById('f-mes');
+  [...new Set(dias.map((x) => ym(x.d)))].reverse().forEach((m) => fMes.add(new Option(fmt.mes(m), m)));
+  const cDia = new Chart(document.querySelector('#c-dia canvas'), {
+    type: 'line',
+    data: { labels: [], datasets: [
+      { label: 'Leads no dia', data: [], borderColor: SERIES[0], backgroundColor: SERIES[0], pointRadius: 3, pointBackgroundColor: SERIES[0], pointBorderColor: '#fff', pointBorderWidth: 2 },
+      { label: 'Média móvel 7 dias', data: [], borderColor: SERIES[1], backgroundColor: SERIES[1], borderDash: [6, 4], fmt: (v) => fmt.int(v) },
+    ] },
+    options: {
+      scales: { y: { beginAtZero: true }, x: { grid: { display: false } } },
+      plugins: { tooltip: { callbacks: {
+        title: (it) => `Dia ${it[0].label}`,
+        label: (c) => {
+          if (c.datasetIndex === 1) return ` Média 7 dias: ${fmt.int(c.parsed.y)}`;
+          const prev = c.dataset.prev[c.dataIndex];
+          return ` ${fmt.int(c.parsed.y)} leads` + (prev ? `  ·  ${fmt.signedPct(pct(c.parsed.y, prev))} vs dia anterior` : '');
+        },
+      } } },
+    },
+  });
+  function updateDia() {
+    const m = fMes.value;
+    const idx = dias.map((x, i) => [x, i]).filter(([x]) => ym(x.d) === m);
+    cDia.data.labels = idx.map(([x]) => x.d.getDate());
+    cDia.data.datasets[0].data = idx.map(([x]) => x.v);
+    cDia.data.datasets[0].prev = idx.map(([, i]) => (i ? dias[i - 1].v : null));
+    cDia.data.datasets[1].data = idx.map(([, i]) => mm7[i]);
+    cDia.update();
+  }
+  fMes.addEventListener('change', updateDia);
+
+  // --- atualização ------------------------------------------------------------
+  function update() {
+    const m = mensal();
+    const ano = state.ano, ant = String(+ano - 1);
+    const atual = somaPeriodo(m, ano), anterior = somaPeriodo(m, ant);
+    const conv = (s) => 100 * s[4] / s[0];
+
+    setKpi('k-leads', fmt.int(atual[0]), pct(atual[0], anterior[0]), `${fmt.signedPct(pct(atual[0], anterior[0]))} vs ${ant}`);
+    setKpi('k-clientes', fmt.int(atual[4]), pct(atual[4], anterior[4]), `${fmt.signedPct(pct(atual[4], anterior[4]))} vs ${ant}`);
+    const dc = conv(atual) - conv(anterior);
+    setKpi('k-conv', fmt.pct(conv(atual)), dc, `${dc > 0 ? '+' : ''}${dc.toFixed(1).replace('.', ',')} p.p. vs ${ant}`);
+    setKpi('k-demo', fmt.int(atual[2]), pct(atual[2], anterior[2]), `${fmt.signedPct(pct(atual[2], anterior[2]))} vs ${ant}`);
+
+    // linhas por ano
+    cAnos.data.datasets = ANOS.map((a) => ({
+      label: a,
+      data: MESES.map((_, i) => { const r = m[`${a}-${String(i + 1).padStart(2, '0')}`]; return r ? r[0] : null; }),
+      borderColor: COR_ANO[a], backgroundColor: COR_ANO[a],
+      borderWidth: a === ano ? 3 : 2,
+      pointRadius: a === ano ? 3 : 0, pointBackgroundColor: COR_ANO[a], pointBorderColor: '#fff', pointBorderWidth: 2,
+    }));
+    cAnos.update();
+
+    // MoM: série completa
+    const meses = Object.keys(m).sort();
+    const mom = meses.map((k, i) => (i ? pct(m[k][0], m[meses[i - 1]][0]) : null));
+    cMom.data.labels = meses.slice(1).map(fmt.mes);
+    cMom.data.datasets[0].data = mom.slice(1);
+    cMom.data.datasets[0].leads = meses.slice(1).map((k) => m[k][0]);
+    cMom.data.datasets[0].backgroundColor = mom.slice(1).map(divColor);
+    cMom.update();
+
+    // YoY do ano selecionado
+    const ks = meses.filter((k) => k.startsWith(ano));
+    const yoy = ks.map((k) => { const p = m[`${ant}-${k.slice(5)}`]; return p ? pct(m[k][0], p[0]) : null; });
+    cYoy.data.labels = ks.map((k) => fmt.mes(k));
+    cYoy.data.datasets[0].data = yoy;
+    cYoy.data.datasets[0].atual = ks.map((k) => m[k][0]);
+    cYoy.data.datasets[0].anterior = ks.map((k) => (m[`${ant}-${k.slice(5)}`] || [0])[0]);
+    cYoy.data.datasets[0].backgroundColor = yoy.map(divColor);
+    cYoy.update();
+
+    // funil
+    cFunil.data.datasets[0].data = somaPeriodo(m, ano, 12);
+    cFunil.update();
+
+    // canais (sempre todos os canais, ano selecionado)
+    const porCanal = D.canais.map((c) => {
+      const s = [0, 0];
+      D.funil.forEach((f) => { if (f.canal === c && f.mes.startsWith(ano)) { s[0] += f.etapas[0]; s[1] += f.etapas[4]; } });
+      return s;
+    });
+    const tl = porCanal.reduce((a, s) => a + s[0], 0), tc = porCanal.reduce((a, s) => a + s[1], 0);
+    cCanais.data.datasets[0].data = porCanal.map((s) => 100 * s[0] / tl);
+    cCanais.data.datasets[1].data = porCanal.map((s) => 100 * s[1] / tc);
+    cCanais.update();
+  }
+
+  [['c-anos', cAnos], ['c-mom', cMom, fmt.signedPct], ['c-yoy', cYoy, fmt.signedPct], ['c-dia', cDia], ['c-funil', cFunil], ['c-canais', cCanais, fmt.pct]]
+    .forEach(([id, ch, f]) => tableToggle(document.getElementById(id), () => ch, f));
+
+  update();
+  updateDia();
+})();
+</script>
+</body>
+</html>
