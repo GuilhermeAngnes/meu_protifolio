@@ -17,17 +17,11 @@ Site estático (HTML, CSS e JavaScript puro), pronto para GitHub Pages.
 | `projetos/analise-cobrancas.html` | Estudo de caso (Power BI): OKR de emissão de cobranças |
 | `projetos/painel-financeiro.html` | Painel web criado com Claude Code: configuração fiscal |
 | `projetos/assets/` | Chart.js 4.4.1 (local), utilitários e estilos dos painéis |
-| `projetos/dados/gerar_dados.py` | Script Python que gera os dados simulados (`*.js`) |
 
 ## Dados
 
 Os números dos estudos de caso são **simulados** e nenhuma empresa é identificada,
-para preservar a confidencialidade dos dados reais. Para regerar:
-
-```bash
-pip install pandas numpy
-python projetos/dados/gerar_dados.py
-```
+para preservar a confidencialidade dos dados reais.
 
 ## Como adicionar uma nova análise
 
