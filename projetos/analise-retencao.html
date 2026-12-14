@@ -35,7 +35,7 @@
     <p class="lead">Em julho de 2025 a empresa lançou um onboarding assistido para novas clínicas. A pergunta da diretoria: <strong>isso reduziu os cancelamentos?</strong> Agrupei os clientes pelo mês de entrada (coortes) e acompanhei quantos continuavam ativos a cada mês.</p>
     <div class="meta">
       <div><b>Onde foi criada</b><span class="origin cc"><i class="fa-solid fa-terminal"></i> Claude Code</span></div>
-      <div><b>Ferramentas</b>SQL · Python (pandas) · Power BI</div>
+      <div><b>Ferramentas</b>SQL · Power BI</div>
       <div><b>Período</b>coortes de jan/2025 a nov/2026</div>
       <div><b>Público</b>Diretoria e Customer Success</div>
     </div>
@@ -98,7 +98,7 @@
 
     <h2>Como foi construído</h2>
     <div class="prose">
-      <p>A matriz de coortes é montada em SQL: cada cliente recebe o mês de entrada e, para cada mês seguinte, verifica-se se a assinatura ainda estava ativa. Em Python comparei as curvas antes e depois do lançamento, ponderando pelo tamanho de cada coorte.</p>
+      <p>A matriz de coortes é montada em SQL: cada cliente recebe o mês de entrada e, para cada mês seguinte, verifica-se se a assinatura ainda estava ativa. Depois comparei as curvas antes e depois do lançamento, ponderando pelo tamanho de cada coorte.</p>
       <details class="sql" open>
         <summary>Consulta SQL: matriz de coortes</summary>
 <pre class="code"><span class="k">WITH</span> coorte <span class="k">AS</span> (
@@ -125,7 +125,7 @@ meses <span class="k">AS</span> (
 <span class="k">GROUP BY</span> 1, 2
 <span class="k">ORDER BY</span> 1, 2;</pre>
       </details>
-      <p class="small">Dados gerados por <a href="dados/gerar_dados.py">dados/gerar_dados.py</a>.</p>
+      <p class="small">Dados simulados para fins de demonstração.</p>
     </div>
 
     <div class="next">
